@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MB Auto Cad — Pro Yantra &amp; Mantra DXF Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpolygon points='32,6 54,19 54,45 32,58 10,45 10,19' fill='%23111827' stroke='%23F59E0B' stroke-width='3'/%3E%3Cpolygon points='32,14 48,32 32,50 16,32' fill='rgba(14,165,233,0.16)' stroke='%230EA5E9' stroke-width='2'/%3E%3Cline x1='32' y1='2' x2='32' y2='12' stroke='%230EA5E9' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='32' y1='52' x2='32' y2='62' stroke='%230EA5E9' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='2' y1='32' x2='12' y2='32' stroke='%230EA5E9' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='52' y1='32' x2='62' y2='32' stroke='%230EA5E9' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%23fde68a' font-family='system-ui,sans-serif' font-weight='900' font-size='17'%3EMB%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --gold: #F59E0B;
+      --gold-hi: #fde68a;
+      --cyan: #0EA5E9;
+      --eng: #38BDF8;
+      --cut: #EF4444;
+      --ok: #10B981;
+      --err: #F43F5E;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 12px;
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Lohit Devanagari', 'Mangal', 'Nirmala UI', sans-serif;
+      --font-deva: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Lohit Devanagari', 'Mangal', 'Nirmala UI', 'Devanagari Sangam MN', 'FreeSans', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: var(--bg); color: var(--text);
+      font-family: var(--font-ui); font-size: 13px; line-height: 1.4;
+      user-select: none; -webkit-user-select: none;
+    }
+    input, textarea, select, pre, code { user-select: text; -webkit-user-select: text; }
+    .hidden { display: none !important; }
+    button { font-family: inherit; touch-action: manipulation; }
+
+    .shell { display: flex; flex-direction: column; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
+
+    /* HEADER */
+    .header {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; padding: 6px 8px;
+      background: linear-gradient(180deg, #111827 0%, #0b1120 100%);
+      border-bottom: 1px solid var(--border); z-index: 40;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .header::-webkit-scrollbar { display: none; }
+    .brand { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: #0b1120; border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(14,165,233,0.28);
+    }
+    .brand-name {
+      font-size: 14px; font-weight: 900; white-space: nowrap; line-height: 1.1;
+      background: linear-gradient(90deg, #fde68a 0%, #F59E0B 55%, #38BDF8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { font-size: 9px; font-weight: 700; color: var(--eng); white-space: nowrap; }
+    .header-r { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .view-seg {
+      display: flex; background: #0b1120; border: 1px solid var(--border);
+      border-radius: 9px; padding: 2px; gap: 2px;
+    }
+    .v-pill {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 9.8px; font-weight: 700; padding: 4px 6px; border-radius: 6px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .v-pill.active { background: var(--gold); color: #0b1120; font-weight: 900; }
+    .btn-fit {
+      border: 1px solid rgba(245,158,11,0.65); background: rgba(245,158,11,0.14);
+      color: var(--gold-hi); font-size: 10.5px; font-weight: 800;
+      padding: 5px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+
+    /* TELEMETRY */
+    .telemetry {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; padding: 4px 8px; background: #0e1627;
+      border-bottom: 1px solid var(--border); z-index: 35;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .telemetry::-webkit-scrollbar { display: none; }
+    .t-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .t-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      border: 1px solid var(--border); background: var(--panel); white-space: nowrap; color: var(--text);
+      cursor: pointer;
+    }
+    .t-pill.cut { border-color: rgba(239,68,68,0.65); color: #fca5a5; }
+    .t-pill.eng { border-color: rgba(56,189,248,0.65); color: #bae6fd; }
+    .t-pill.mode { border-color: rgba(245,158,11,0.65); color: var(--gold-hi); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .dot.r { background: var(--cut); }
+    .dot.b { background: var(--eng); }
+    .zoom-lbl { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--gold); flex-shrink: 0; }
+
+    /* DIAGNOSTIC BAR */
+    .diag-bar {
+      flex-shrink: 0; background: rgba(127,29,29,0.96);
+      border-bottom: 1px solid var(--err); color: #fee2e2;
+      font-size: 10.5px; padding: 5px 8px; z-index: 45;
+    }
+    .diag-bar pre {
+      margin: 4px 0 0; font-family: var(--font-mono); font-size: 9.5px;
+      white-space: pre-wrap; word-break: break-word; max-height: 85px; overflow: auto;
+      background: rgba(0,0,0,0.35); padding: 5px 7px; border-radius: 6px;
+    }
+
+    /* VIEWPORT STAGE */
+    .stage-wrap {
+      position: relative; flex: 0 0 40vh; min-height: 215px; max-height: 48vh;
+      width: 100%; overflow: hidden; border-bottom: 1px solid var(--border);
+      background:
+        radial-gradient(circle at center, rgba(30,41,59,0.3) 0%, #070c17 100%),
+        repeating-linear-gradient(0deg, rgba(148,163,184,0.05) 0 1px, transparent 1px 20px),
+        repeating-linear-gradient(90deg, rgba(148,163,184,0.05) 0 1px, transparent 1px 20px);
+      touch-action: none;
+    }
+    #mainCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    #mainCanvas.tool-select { cursor: pointer; }
+    #mainCanvas.tool-node, #mainCanvas.tool-retouch, #mainCanvas.tool-patchdraw { cursor: crosshair; }
+
+    /* SIBLING OVERLAYS (z-index: 30+) */
+    .pane-tag {
+      position: absolute; top: 7px; z-index: 30; pointer-events: none;
+      padding: 2px 8px; border-radius: 999px; font-size: 9.5px; font-weight: 800;
+      background: rgba(11,17,32,0.92); border: 1px solid var(--border); color: var(--text);
+    }
+    .pane-tag.l { left: 8px; }
+    .pane-tag.r { right: 8px; border-color: rgba(245,158,11,0.6); color: var(--gold-hi); }
+
+    .overlay-bar {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      z-index: 32; display: flex; align-items: center; gap: 5px; flex-wrap: nowrap;
+      background: rgba(11,17,32,0.96); border: 1.5px solid var(--gold);
+      border-radius: 999px; padding: 4px 8px; max-width: 96%; overflow-x: auto;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.6); pointer-events: auto;
+    }
+    .overlay-bar.bottom { top: auto; bottom: 52px; border-color: var(--cyan); }
+    .ob-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 10.5px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
+      cursor: pointer; white-space: nowrap; min-height: 30px;
+    }
+    .ob-btn.gold { background: var(--gold); color: #0b1120; border-color: var(--gold-hi); }
+    .ob-btn.red { background: rgba(239,68,68,0.22); color: #fca5a5; border-color: var(--cut); }
+    .ob-btn.cyan { background: rgba(14,165,233,0.22); color: #bae6fd; border-color: var(--cyan); }
+    .ob-btn.ok { background: rgba(16,185,129,0.25); color: #6ee7b7; border-color: var(--ok); }
+
+    /* LIVE PATCH PREVIEW FLOATING PANEL */
+    .patch-preview-bar {
+      position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 33;
+      background: rgba(17,24,39,0.97); border: 1.5px solid var(--gold);
+      border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.75); pointer-events: auto;
+      max-height: 60%; overflow-y: auto;
+    }
+    .stage-tool-fab {
+      position: absolute; right: 8px; bottom: 8px; z-index: 30;
+      min-height: 34px; padding: 5px 11px; border-radius: 999px;
+      border: 1.5px solid var(--gold); background: rgba(11,17,32,0.94);
+      color: var(--gold-hi); font-size: 10.5px; font-weight: 800;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.55); cursor: pointer; pointer-events: auto;
+    }
+    .stage-prog {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      z-index: 35; background: rgba(11,17,32,0.97); border: 1px solid var(--cyan);
+      border-radius: 12px; padding: 10px 14px; min-width: 230px; text-align: center;
+      pointer-events: none; box-shadow: 0 10px 28px rgba(0,0,0,0.72);
+    }
+    .prog-bar { width: 100%; height: 6px; background: var(--card); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--cyan)); transition: width 0.08s linear; }
+
+    /* WORKSPACE */
+    .workspace {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 10px 10px calc(76px + var(--safe-b)) 10px;
+      touch-action: pan-y;
+    }
+    .tab-pane { display: none; flex-direction: column; gap: 10px; max-width: 840px; margin: 0 auto; }
+    .tab-pane.active { display: flex; }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 11px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .card.sub { background: var(--card); border-color: #475569; }
+    .card-title { font-size: 13px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .hint { font-size: 11px; color: var(--muted); line-height: 1.38; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+    .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+
+    /* BUTTONS */
+    .btn {
+      min-height: 42px; border-radius: 10px; padding: 7px 10px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      transition: transform 0.07s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.sm { min-height: 36px; padding: 5px 8px; font-size: 11px; border-radius: 8px; }
+    .btn.xs { min-height: 30px; padding: 3px 6px; font-size: 10px; border-radius: 7px; }
+    .btn.gold { background: linear-gradient(135deg, #fbbf24 0%, #F59E0B 65%, #d97706 100%); color: #0b1120; border-color: var(--gold-hi); }
+    .btn.cyan { background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 70%, #0284c7 100%); color: #041524; border-color: #bae6fd; }
+    .btn.ok { background: linear-gradient(135deg, #34d399 0%, #10B981 100%); color: #04281d; border-color: #a7f3d0; }
+    .btn.red { background: rgba(239,68,68,0.16); color: #fca5a5; border-color: rgba(239,68,68,0.55); }
+    .btn.active-tool {
+      background: linear-gradient(135deg, #fbbf24, #F59E0B) !important;
+      color: #0b1120 !important; border-color: var(--gold-hi) !important;
+    }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      border: 1px solid var(--border); background: #0b1120; color: var(--muted); white-space: nowrap;
+    }
+    .chip.ok { border-color: rgba(16,185,129,0.6); color: #6ee7b7; background: rgba(6,78,59,0.35); }
+    .chip.gold { border-color: rgba(245,158,11,0.6); color: var(--gold-hi); background: rgba(120,53,15,0.35); }
+    .chip.err { border-color: rgba(244,63,94,0.65); color: #fecdd3; background: rgba(136,19,55,0.35); }
+    .chip.cyan { border-color: rgba(14,165,233,0.6); color: #bae6fd; background: rgba(12,74,110,0.35); }
+
+    .inp, .sel, .txt {
+      width: 100%; background: #0b1120; color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px 10px; font-size: 12.5px; font-family: inherit; outline: none;
+    }
+    .inp:focus, .sel:focus, .txt:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(14,165,233,0.22); }
+    .txt { min-height: 60px; resize: vertical; font-family: var(--font-deva); }
+
+    .dropzone {
+      border: 2px dashed rgba(245,158,11,0.55); border-radius: 12px; padding: 14px;
+      text-align: center; background: rgba(30,41,59,0.55);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .dropzone.drag { border-color: var(--cyan); background: rgba(14,165,233,0.14); }
+
+    /* SLIDERS WITH 38x38 STEPPERS */
+    .sl-row { display: flex; flex-direction: column; gap: 3px; touch-action: pan-y; }
+    .sl-hd { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 700; }
+    .sl-val { font-family: var(--font-mono); color: var(--gold-hi); font-weight: 800; font-size: 11px; }
+    .sl-ctrl { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 7px; }
+    .step-btn {
+      width: 38px; height: 38px; border-radius: 9px;
+      border: 1px solid var(--border); background: #0b1120; color: var(--text);
+      font-size: 19px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-btn:active { background: var(--gold); color: #0b1120; }
+    input[type="range"].cad-range {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 28px; background: transparent; cursor: pointer;
+      touch-action: pan-y;
+    }
+    input[type="range"].cad-range::-webkit-slider-runnable-track {
+      height: 7px; border-radius: 999px; background: #0b1120; border: 1px solid var(--border);
+    }
+    input[type="range"].cad-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 21px; height: 21px; margin-top: -8px; border-radius: 50%;
+      background: #f8fafc; border: 3px solid var(--gold);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .tgl-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 9px; background: #0b1120;
+      border: 1px solid var(--border); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .tgl-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); flex-shrink: 0; }
+
+    /* FEEDBACK, JANCH & VAULT */
+    .fb-box {
+      border-radius: 10px; padding: 9px 10px; font-size: 11.5px; line-height: 1.45;
+      border: 1px solid var(--border); background: #0b1120;
+      word-break: break-word; white-space: pre-wrap; max-height: 240px; overflow-y: auto;
+    }
+    .fb-box.ok { border-color: rgba(16,185,129,0.6); background: rgba(6,78,59,0.3); color: #d1fae5; }
+    .fb-box.err { border-color: rgba(244,63,94,0.65); background: rgba(136,19,55,0.34); color: #ffe4e6; }
+
+    .janch-card {
+      background: #0b1120; border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .janch-card.is-err { border-color: rgba(244,63,94,0.6); }
+    .janch-card.is-fixed { border-color: rgba(16,185,129,0.65); }
+    .found-badge {
+      background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.45);
+      color: #fecdd3; border-radius: 7px; padding: 4px 8px;
+      font-size: 12px; font-family: var(--font-deva);
+    }
+    .warn-badge {
+      background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.5);
+      color: var(--gold-hi); border-radius: 7px; padding: 4px 8px; font-size: 10.5px;
+    }
+
+    .vault-card {
+      background: #0b1120; border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .vault-hd { display: flex; align-items: center; gap: 10px; }
+    .vault-thumb {
+      width: 54px; height: 54px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; object-fit: contain; flex-shrink: 0;
+    }
+    .vault-name { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* BOTTOM NAV */
+    .bnav {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      height: calc(62px + var(--safe-b)); padding-bottom: var(--safe-b);
+      background: rgba(11,17,32,0.98); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 50;
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 10px; font-weight: 700; cursor: pointer; position: relative; min-height: 48px;
+    }
+    .nav-btn .ico { font-size: 17px; line-height: 1; }
+    .nav-btn.active { color: var(--gold-hi); font-weight: 900; }
+    .nav-btn.active::before {
+      content: ''; position: absolute; top: 0; left: 18%; right: 18%; height: 2.5px;
+      border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--cyan));
+    }
+    .nav-badge {
+      position: absolute; top: 5px; right: 16%; min-width: 16px; height: 16px;
+      padding: 0 4px; border-radius: 999px; background: var(--ok); color: #04281d;
+      font-size: 9.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* TOAST & MODALS */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(72px + var(--safe-b));
+      transform: translateX(-50%); z-index: 95;
+      background: rgba(17,24,39,0.98); border: 1.5px solid var(--gold); color: var(--gold-hi);
+      padding: 8px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      max-width: 92vw; text-align: center; pointer-events: none;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.62);
+    }
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90; background: rgba(2,6,23,0.86);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-card {
+      width: 100%; max-width: 680px; max-height: 88vh;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 9px; overflow: hidden;
+    }
+    .modal-pre {
+      flex: 1 1 auto; min-height: 140px; max-height: 46vh; overflow: auto;
+      background: #070c17; border: 1px solid var(--border); border-radius: 9px;
+      padding: 8px; font-family: var(--font-mono); font-size: 10.5px; color: #cbd5e1; white-space: pre; margin: 0;
+    }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mbG" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="mbC" x1="42" y1="6" x2="6" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0EA5E9"/>
+            </linearGradient>
+          </defs>
+          <polygon points="24,3 42,13.5 42,34.5 24,45 6,34.5 6,13.5" stroke="url(#mbG)" stroke-width="2.6" fill="#0b1120"/>
+          <polygon points="24,9 37,24 24,39 11,24" stroke="url(#mbC)" stroke-width="1.5" fill="rgba(14,165,233,0.14)"/>
+          <line x1="24" y1="1" x2="24" y2="8" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="24" y1="40" x2="24" y2="47" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="1" y1="24" x2="8" y2="24" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="40" y1="24" x2="47" y2="24" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round"/>
+          <text x="24" y="29" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-weight="900" font-size="13.5">MB</text>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">MB Auto Cad</div>
+        <div class="brand-sub">Yantra &amp; Mantra DXF Studio</div>
+      </div>
+    </div>
+
+    <div class="header-r">
+      <div class="view-seg" role="tablist">
+        <button type="button" class="v-pill active" data-view="split">दोनों साथ</button>
+        <button type="button" class="v-pill" data-view="slider">स्लाइडर</button>
+        <button type="button" class="v-pill" data-view="out">सिर्फ़ आउटपुट</button>
+        <button type="button" class="v-pill" data-view="overlay">ओवरले</button>
+      </div>
+      <button type="button" id="fitBtn" class="btn-fit">Fit</button>
+    </div>
+  </header>
+
+  <!-- TELEMETRY -->
+  <div class="telemetry">
+    <div class="t-group">
+      <button type="button" class="t-pill cut" id="cutPillBtn"><span class="dot r"></span>CUT: <b id="cutCount">0</b></button>
+      <button type="button" class="t-pill eng" id="engPillBtn"><span class="dot b"></span>ENGRAVE: <b id="engCount">0</b></button>
+      <button type="button" class="t-pill mode" id="modeBadgeBtn">⚡ Smart Auto (यंत्र/मंत्र)</button>
+    </div>
+    <span class="zoom-lbl" id="zoomLbl">100%</span>
+  </div>
+
+  <!-- DIAGNOSTIC BAR -->
+  <div id="diagBar" class="diag-bar hidden">
+    <div class="between">
+      <strong id="diagTitle">⚠️ डायग्नोस्टिक लॉग</strong>
+      <div class="row">
+        <button type="button" id="diagToggleBtn" class="btn xs">विवरण</button>
+        <button type="button" id="diagCloseBtn" class="btn xs">✕</button>
+      </div>
+    </div>
+    <pre id="diagDetail" class="hidden"></pre>
+  </div>
+
+  <!-- 120FPS TOUCH VIEWPORT -->
+  <section class="stage-wrap" id="stageWrap">
+    <span class="pane-tag l" id="tagL">1. असली / पैच की गई इमेज</span>
+    <span class="pane-tag r" id="tagR">2. वेक्टर आउटपुट (DXF)</span>
+
+    <div id="cropBar" class="overlay-bar hidden">
+      <button type="button" id="cropApplyBtn" class="ob-btn gold">✅ क्रॉप लागू करें</button>
+      <button type="button" id="cropCancelBtn" class="ob-btn">✖ रद्द</button>
+    </div>
+
+    <div id="curveActionBar" class="overlay-bar bottom hidden">
+      <button type="button" id="cabCutBtn" class="ob-btn red">🔴 CUT करें</button>
+      <button type="button" id="cabEngBtn" class="ob-btn cyan">🔵 ENGRAVE करें</button>
+      <button type="button" id="cabNodeBtn" class="ob-btn gold">✏️ नोड एडिट</button>
+      <button type="button" id="cabDelBtn" class="ob-btn">🗑️</button>
+      <button type="button" id="cabCloseBtn" class="ob-btn">✖</button>
+    </div>
+
+    <!-- LIVE PREVIEW-FIRST PATCH BAR -->
+    <div id="patchPreviewBar" class="patch-preview-bar hidden">
+      <div class="between">
+        <strong style="font-size:11.5px;color:var(--gold-hi)">✨ लाइव पैच प्रीव्यू (खींचकर सेट करें)</strong>
+        <span id="pvAngleBadge" class="chip cyan">0°</span>
+      </div>
+      <div id="pvTofuWarn" class="warn-badge hidden">⚠️ कुछ अक्षर इस डिवाइस फ़ॉन्ट में साफ़ नहीं हैं — अक्षर या फ़ॉन्ट बदलें</div>
+      <input type="text" id="pvText" class="inp" placeholder="सही संस्कृत / हिंदी मंत्र लिखें..." style="font-family:var(--font-deva);padding:6px 8px" />
+      <div class="g5">
+        <button type="button" class="btn xs pv-ang" data-ang="-90">-90°</button>
+        <button type="button" class="btn xs pv-ang" data-ang="-45">-45°</button>
+        <button type="button" class="btn xs pv-ang" data-ang="0">0°</button>
+        <button type="button" class="btn xs pv-ang" data-ang="45">+45°</button>
+        <button type="button" class="btn xs pv-ang" data-ang="90">+90°</button>
+      </div>
+      <div class="g2">
+        <label class="hint">घुमाएं: <b id="pvRotVal">0°</b><input type="range" id="pvRot" class="cad-range" min="-180" max="180" step="1" value="0" /></label>
+        <label class="hint">फ़ॉन्ट साइज़: <b id="pvFontVal">ऑटो</b><input type="range" id="pvFontSize" class="cad-range" min="0" max="72" step="1" value="0" /></label>
+      </div>
+      <div class="g2">
+        <label class="hint">बॉर्डर सुरक्षा पैडिंग: <b id="pvInsetVal">0px</b><input type="range" id="pvInset" class="cad-range" min="-4" max="6" step="0.5" value="0" /></label>
+        <label class="hint">मोटाई (Bold): <b id="pvBoldVal">0.4</b><input type="range" id="pvBold" class="cad-range" min="0" max="1.6" step="0.1" value="0.4" /></label>
+      </div>
+      <div class="g2">
+        <select id="pvFontStyle" class="sel" style="padding:5px;font-size:11px">
+          <option value="gothic">फ़ॉन्ट: Gothic (साफ़)</option>
+          <option value="serif">फ़ॉन्ट: Serif (पारंपरिक)</option>
+          <option value="bold">फ़ॉन्ट: Bold (गाढ़ा)</option>
+        </select>
+        <select id="pvBgMode" class="sel" style="padding:5px;font-size:11px">
+          <option value="auto">बैकग्राउंड: ऑटो-मैच</option>
+          <option value="#FFFFFF">शुद्ध सफ़ेद</option>
+        </select>
+      </div>
+      <div class="g2">
+        <button type="button" id="pvCommitBtn" class="btn ok sm">✔️ पक्का करें &amp; सिर्फ़ यह हिस्सा ट्रेस करें</button>
+        <button type="button" id="pvCancelBtn" class="btn red sm">✖ रद्द</button>
+      </div>
+    </div>
+
+    <div id="stageProg" class="stage-prog hidden">
+      <div id="progText" style="font-size:11.5px;font-weight:800;color:#e0f2fe">प्रोसेस हो रहा है...</div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+
+    <canvas id="mainCanvas"></canvas>
+    <button type="button" id="stageToolFab" class="stage-tool-fab">✋ पैन / ज़ूम</button>
+  </section>
+
+  <!-- WORKSPACE -->
+  <main class="workspace" id="workspace">
+
+    <!-- TAB 1: यंत्र & सुधार -->
+    <section id="tab1" class="tab-pane active">
+      <div class="card">
+        <div id="dropzone" class="dropzone">
+          <div style="font-size:24px">🕉️</div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--gold-hi)">कोई भी यंत्र, मंत्र, लाइन आर्ट या फ़ोटो चुनें</div>
+          <div class="hint">अपलोड होते ही Smart Auto ट्रेसिंग (100% ENGRAVE) शुरू होगी — ओवरले व्यू में 1:1 सटीकता देखें।</div>
+          <input type="file" id="imgInput" accept="image/*" class="hidden" />
+          <button type="button" id="pickImgBtn" class="btn gold" style="width:100%">📂 इमेज / डिज़ाइन चुनें</button>
+        </div>
+        <div class="g4">
+          <button type="button" id="imgCropBtn" class="btn xs">✂️ क्रॉप</button>
+          <button type="button" id="imgRotBtn" class="btn xs">↻ 90° घुमाएं</button>
+          <button type="button" id="imgMirBtn" class="btn xs">⇆ मिरर</button>
+          <button type="button" id="imgTrimBtn" class="btn xs">📐 ऑटो ट्रिम</button>
+        </div>
+      </div>
+
+      <!-- AI JANCH & INLINE FIX BOX -->
+      <div class="card">
+        <div class="between">
+          <div class="card-title">🔍 AI यंत्र / मंत्र जांच बॉक्स</div>
+          <span id="tab1ApiChip" class="chip err">API सेट नहीं</span>
+        </div>
+        <div class="between">
+          <span class="hint" id="tab1ApiHint">सक्रिय मॉडल: gemini-3.5-flash-lite</span>
+          <button type="button" id="goTab4Btn" class="btn xs">⚙️ API सेटअप</button>
+        </div>
+
+        <button type="button" id="aiJanchBtn" class="btn gold">🔍 AI से यंत्र / मंत्र पढ़ें और जांचें</button>
+
+        <div id="tab1Feedback" class="fb-box hidden">
+          <div class="between" style="margin-bottom:3px">
+            <strong id="tab1FbTitle"></strong>
+            <button type="button" id="tab1FbClose" class="btn xs" style="min-height:24px;padding:1px 6px">✕</button>
+          </div>
+          <div id="tab1FbMsg"></div>
+        </div>
+
+        <div id="janchSection" class="hidden" style="display:flex;flex-direction:column;gap:8px">
+          <div class="card sub" style="padding:9px">
+            <div id="janchTitle" style="font-size:12.5px;font-weight:900;color:var(--gold-hi)"></div>
+            <div id="janchSummary" class="hint"></div>
+          </div>
+          <button type="button" id="batchPreviewBtn" class="btn ok sm">⚡ सभी ग़लतियाँ प्रीव्यू में जोड़ें</button>
+          <div id="janchCardsList" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+
+        <button type="button" id="startManualPatchBtn" class="btn cyan sm">✍️ मैनुअल पैच बॉक्स खींचें</button>
+      </div>
+
+      <!-- WRITTEN INSTRUCTION FIX -->
+      <div class="card">
+        <div class="card-title">✍️ ग़लती लिखकर सुधारें</div>
+        <textarea id="quickFixTxt" class="txt" placeholder="उदाहरण: बाईं तरफ़ 'हंस' की जगह 'यंत्र' करो"></textarea>
+        <button type="button" id="applyQuickFixBtn" class="btn cyan sm">✨ सुधार लागू करें (प्रीव्यू)</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: ट्रेस & सुधार -->
+    <section id="tab2" class="tab-pane">
+      <div class="card">
+        <div class="between">
+          <div>
+            <div class="card-title" id="detectTitle">⚡ Smart Auto तैयार</div>
+            <div class="hint" id="detectSub">कोई इमेज अपलोड करें।</div>
+          </div>
+          <span class="chip gold" id="engineChip">आउटलाइन (डबल)</span>
+        </div>
+
+        <div class="g2">
+          <button type="button" id="engOutlineBtn" class="btn sm active-tool">🔳 आउटलाइन (डबल)</button>
+          <button type="button" id="engCenterBtn" class="btn sm">〰️ सिंगल लाइन</button>
+        </div>
+
+        <div class="g3">
+          <button type="button" class="btn xs preset-btn" data-preset="lineart">साफ़ लाइन आर्ट</button>
+          <button type="button" class="btn xs preset-btn" data-preset="yantra">यंत्र &amp; मंत्र</button>
+          <button type="button" class="btn xs preset-btn" data-preset="photo">फ़ोटो / चेहरा</button>
+        </div>
+
+        <div class="g4">
+          <button type="button" class="btn sm active-tool" data-tool="pan">✋ पैन / ज़ूम</button>
+          <button type="button" class="btn sm" data-tool="select">🎯 कर्व चुनें</button>
+          <button type="button" class="btn sm" data-tool="node">✏️ नोड एडिट</button>
+          <button type="button" class="btn sm" data-tool="retouch">🧹 मिटाएं/जोड़ें</button>
+        </div>
+
+        <div id="retouchSubBar" class="card sub hidden" style="padding:8px">
+          <div class="g2">
+            <button type="button" id="brushEraseBtn" class="btn xs active-tool">⬜ सफ़ेद (मिटाएं)</button>
+            <button type="button" id="brushDrawBtn" class="btn xs">⬛ काला (जोड़ें)</button>
+          </div>
+          <div class="sl-row">
+            <div class="sl-hd"><span>ब्रश साइज़</span><span class="sl-val" id="brushSizeVal">12 px</span></div>
+            <input type="range" id="brushSizeRange" class="cad-range" min="3" max="42" step="1" value="12" />
+          </div>
+          <button type="button" id="clearRetouchBtn" class="btn xs red">↩️ रिटच हटाएं</button>
+        </div>
+
+        <div class="g2">
+          <button type="button" id="undoBtn" class="btn sm">↩️ Undo (<span id="undoCnt">0</span>)</button>
+          <button type="button" id="redoBtn" class="btn sm">↪️ Redo (<span id="redoCnt">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="between">
+          <div class="card-title">🛠️ सटीक ट्रेसिंग स्लाइडर्स</div>
+          <button type="button" id="resetAutoBtn" class="btn xs">↺ ऑटो रीसेट</button>
+        </div>
+
+        <div class="sl-row">
+          <div class="sl-hd"><span>डार्कनेस / थ्रेशोल्ड (0–220)</span><span class="sl-val" id="val-threshold">155</span></div>
+          <div class="sl-ctrl">
+            <button type="button" class="step-btn" data-sl="threshold" data-d="-3">−</button>
+            <input type="range" class="cad-range" id="rng-threshold" min="0" max="220" step="1" value="155" />
+            <button type="button" class="step-btn" data-sl="threshold" data-d="3">+</button>
+          </div>
+        </div>
+
+        <div class="sl-row">
+          <div class="sl-hd"><span>गैप जॉइन (टूटी लाइन जोड़ें)</span><span class="sl-val" id="val-gapJoin">0</span></div>
+          <div class="sl-ctrl">
+            <button type="button" class="step-btn" data-sl="gapJoin" data-d="-1">−</button>
+            <input type="range" class="cad-range" id="rng-gapJoin" min="0" max="3" step="1" value="0" />
+            <button type="button" class="step-btn" data-sl="gapJoin" data-d="1">+</button>
+          </div>
+        </div>
+
+        <div class="sl-row">
+          <div class="sl-hd"><span>कर्व स्मूथनेस</span><span class="sl-val" id="val-smoothness">1</span></div>
+          <div class="sl-ctrl">
+            <button type="button" class="step-btn" data-sl="smoothness" data-d="-1">−</button>
+            <input type="range" class="cad-range" id="rng-smoothness" min="0" max="5" step="1" value="1" />
+            <button type="button" class="step-btn" data-sl="smoothness" data-d="1">+</button>
+          </div>
+        </div>
+
+        <div class="sl-row">
+          <div class="sl-hd"><span>छोटे डॉट फ़िल्टर</span><span class="sl-val" id="val-minArea">6</span></div>
+          <div class="sl-ctrl">
+            <button type="button" class="step-btn" data-sl="minArea" data-d="-2">−</button>
+            <input type="range" class="cad-range" id="rng-minArea" min="0" max="50" step="1" value="6" />
+            <button type="button" class="step-btn" data-sl="minArea" data-d="2">+</button>
+          </div>
+        </div>
+
+        <div class="sl-row">
+          <div class="sl-hd"><span>कोना शार्पनेस (°)</span><span class="sl-val" id="val-cornerAngleDeg">42°</span></div>
+          <div class="sl-ctrl">
+            <button type="button" class="step-btn" data-sl="cornerAngleDeg" data-d="-3">−</button>
+            <input type="range" class="cad-range" id="rng-cornerAngleDeg" min="20" max="75" step="1" value="42" />
+            <button type="button" class="step-btn" data-sl="cornerAngleDeg" data-d="3">+</button>
+          </div>
+        </div>
+
+        <div class="sl-row">
+          <div class="sl-hd"><span>डिटेल / सरलीकरण (RDP)</span><span class="sl-val" id="val-epsilon">0.45</span></div>
+          <div class="sl-ctrl">
+            <button type="button" class="step-btn" data-sl="epsilon" data-d="-0.05">−</button>
+            <input type="range" class="cad-range" id="rng-epsilon" min="0.2" max="3.0" step="0.05" value="0.45" />
+            <button type="button" class="step-btn" data-sl="epsilon" data-d="0.05">+</button>
+          </div>
+        </div>
+
+        <label class="tgl-row"><span>इन्वर्ट (डार्क बैकग्राउंड)</span><input type="checkbox" id="chkInvert" /></label>
+        <label class="tgl-row"><span>ऑटो CUT बॉर्डर (कटआउट के लिए)</span><input type="checkbox" id="chkAutoCutBorder" /></label>
+
+        <button type="button" id="fullRetraceBtn" class="btn gold">🔄 पूरा डिज़ाइन री-ट्रेस</button>
+      </div>
+
+      <div class="card">
+        <div class="between">
+          <div class="card-title">✏️ चुना कर्व / नोड</div>
+          <span class="chip" id="selCurveChip">कोई नहीं</span>
+        </div>
+        <div class="hint" id="selCurveHint">🎯 कर्व चुनें या ✏️ नोड एडिट मोड चुनकर किसी भी लाइन पर टैप करें।</div>
+        <div class="g2">
+          <button type="button" id="addNodeBtn" class="btn sm">➕ नोड जोड़ें</button>
+          <button type="button" id="delNodeBtn" class="btn red sm">🗑️ नोड हटाएं</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: मेरी फ़ाइलें -->
+    <section id="tab3" class="tab-pane">
+      <div class="card">
+        <div class="between">
+          <div class="card-title">📁 मेरी फ़ाइलें (<span id="vaultCntHead">0</span>)</div>
+          <button type="button" id="clearVaultBtn" class="btn xs red">🗑️ सब साफ़</button>
+        </div>
+      </div>
+      <div id="vaultList" style="display:flex;flex-direction:column;gap:8px"></div>
+    </section>
+
+    <!-- TAB 4: DXF & AI -->
+    <section id="tab4" class="tab-pane">
+      <div class="card">
+        <div class="card-title">📐 AutoCAD R12 (AC1009) DXF एक्सपोर्ट</div>
+        <input type="text" id="dxfPrefix" class="inp" value="MB_AutoCad_Yantra" placeholder="फ़ाइल नाम प्रीफ़िक्स" />
+        <div class="g2">
+          <div><label class="hint" for="outWmm">चौड़ाई (mm)</label><input type="number" id="outWmm" class="inp" value="80" min="5" max="1000" /></div>
+          <div><label class="hint" for="outHmm">ऊंचाई (mm)</label><input type="number" id="outHmm" class="inp" value="80" min="5" max="1000" /></div>
+        </div>
+        <label class="tgl-row"><span>आस्पेक्ट रेशियो लॉक</span><input type="checkbox" id="chkAspect" checked /></label>
+        <div class="g2">
+          <label class="tgl-row"><span>🔴 CUT लेयर</span><input type="checkbox" id="chkExpCut" checked /></label>
+          <label class="tgl-row"><span>🔵 ENGRAVE लेयर</span><input type="checkbox" id="chkExpEng" checked /></label>
+        </div>
+        <button type="button" id="genSaveDxfBtn" class="btn gold">📐 DXF बनाएं और वॉल्ट में सेव करें</button>
+        <div class="g2">
+          <button type="button" id="expSvgBtn" class="btn cyan sm">SVG डाउनलोड</button>
+          <button type="button" id="expPngBtn" class="btn sm">PNG डाउनलोड</button>
+        </div>
+        <button type="button" id="expWaDirectBtn" class="btn ok">💬 सीधे WhatsApp भेजें</button>
+        <button type="button" id="dlIconBtn" class="btn cyan sm">📱 512px ऐप आइकन PNG डाउनलोड करें</button>
+      </div>
+
+      <!-- MULTI-API PROVIDER SETUP -->
+      <div class="card">
+        <div class="between">
+          <div class="card-title">🤖 मल्टी-AI API सेटअप (Slot 1 + Slot 2)</div>
+          <span id="tab4ApiChip" class="chip err">API सेट नहीं</span>
+        </div>
+
+        <div class="g4">
+          <button type="button" class="btn xs active-tool" data-apiprov="gemini">Gemini</button>
+          <button type="button" class="btn xs" data-apiprov="openai">OpenAI</button>
+          <button type="button" class="btn xs" data-apiprov="openrouter">OpenRouter</button>
+          <button type="button" class="btn xs" data-apiprov="groq">Groq/Custom</button>
+        </div>
+
+        <div class="card sub" style="padding:10px">
+          <div class="between">
+            <strong id="provTitle" style="font-size:12px;color:var(--gold-hi)">Google Gemini</strong>
+            <span id="provChip" class="chip err">खाली</span>
+          </div>
+          <div id="provBaseWrap" class="hidden">
+            <label class="hint" for="provBaseUrl">Base URL</label>
+            <input type="text" id="provBaseUrl" class="inp" style="font-family:var(--font-mono);font-size:11.5px" />
+          </div>
+          <div class="row" style="flex-wrap:nowrap">
+            <input type="password" id="provKey" class="inp" placeholder="API Key पेस्ट करें..." style="font-family:var(--font-mono);font-size:11.5px" />
+            <button type="button" id="provVisBtn" class="btn sm">👁️</button>
+          </div>
+          <select id="provModelSel" class="sel" style="font-family:var(--font-mono);font-size:11px"></select>
+          <input type="text" id="provModelCustom" class="inp" placeholder="कस्टम मॉडल ID (gemini-3.5-flash-lite)" style="font-family:var(--font-mono);font-size:11.5px" />
+          <button type="button" id="detectModelsBtn" class="btn cyan sm">🔍 उपलब्ध मॉडल खोजें (Auto-Detect)</button>
+        </div>
+
+        <div class="g2">
+          <div>
+            <label class="hint" for="slot1Sel">Slot 1 (प्राथमिक)</label>
+            <select id="slot1Sel" class="sel">
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="groq">Groq / Custom</option>
+            </select>
+          </div>
+          <div>
+            <label class="hint" for="slot2Sel">Slot 2 (बैकअप)</label>
+            <select id="slot2Sel" class="sel">
+              <option value="none">बंद रखें</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="groq">Groq / Custom</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="g2">
+          <button type="button" id="testSlot1Btn" class="btn sm">✅ टेस्ट करें (Slot 1)</button>
+          <button type="button" id="testSlot2Btn" class="btn sm">✅ टेस्ट करें (Slot 2)</button>
+        </div>
+        <button type="button" id="saveApiBtn" class="btn gold">💾 API सेटिंग्स सेव करें</button>
+        <div id="apiFb" class="fb-box hidden"><strong id="apiFbTitle"></strong><div id="apiFbMsg"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bnav">
+    <button type="button" class="nav-btn active" data-tab="tab1"><span class="ico">🕉️</span><span>यंत्र &amp; सुधार</span></button>
+    <button type="button" class="nav-btn" data-tab="tab2"><span class="ico">🎯</span><span>ट्रेस &amp; सुधार</span></button>
+    <button type="button" class="nav-btn" data-tab="tab3"><span class="ico">📁</span><span>मेरी फ़ाइलें</span><span id="vaultBadge" class="nav-badge hidden">0</span></button>
+    <button type="button" class="nav-btn" data-tab="tab4"><span class="ico">📐</span><span>DXF &amp; AI</span></button>
+  </nav>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- CODE / PREVIEW MODAL -->
+<div id="codeModal" class="modal-bg hidden">
+  <div class="modal-card">
+    <div class="between">
+      <strong id="modalTitle" style="font-size:12.5px;color:var(--gold-hi)">DXF कोड</strong>
+      <button type="button" id="modalCloseBtn" class="btn xs">✕ बंद</button>
+    </div>
+    <pre id="modalPre" class="modal-pre"></pre>
+    <div class="g2">
+      <button type="button" id="modalCopyBtn" class="btn gold sm">📋 पूरा DXF कॉपी</button>
+      <button type="button" id="modalWaBtn" class="btn ok sm">💬 WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM CONFIRM MODAL -->
+<div id="confirmModal" class="modal-bg hidden">
+  <div class="modal-card" style="max-width:350px">
+    <strong id="confirmTitle" style="font-size:13px;color:var(--gold-hi)">पुष्टि करें</strong>
+    <div id="confirmMsg" class="hint"></div>
+    <div class="g2">
+      <button type="button" id="confirmCancelBtn" class="btn sm">रद्द करें</button>
+      <button type="button" id="confirmOkBtn" class="btn red sm">हाँ, आगे बढ़ें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ==================== 1. SAFE STORAGE, TOAST, MODAL & DIAGNOSTICS ====================
+  const memLS = new Map();
+  const safeLS = {
+    get(k, d = null) {
+      try { const v = window.localStorage.getItem(k); return v !== null ? v : (memLS.has(k) ? memLS.get(k) : d); }
+      catch (e) { return memLS.has(k) ? memLS.get(k) : d; }
+    },
+    set(k, v) {
+      memLS.set(k, String(v));
+      try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, lo, hi) => (v < lo ? lo : (v > hi ? hi : v));
+  const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const raf = () => new Promise((r) => requestAnimationFrame(r));
+  const cleanKey = (k) => String(k || '').replace(/\s+/g, '').trim();
+  const cleanModel = (m, def = 'gemini-3.5-flash-lite') => String(m || '').trim().replace(/^models\//i, '').trim() || def;
+
+  const diagLogs = [];
+  function logDiag(msg) {
+    diagLogs.push(`[${new Date().toLocaleTimeString()}] ${msg}`);
+    if (diagLogs.length > 20) diagLogs.shift();
+    $('diagBar').classList.remove('hidden');
+    $('diagTitle').textContent = `⚠️ डायग्नोस्टिक लॉग (${diagLogs.length})`;
+    $('diagDetail').textContent = diagLogs.join('\n');
+  }
+  window.addEventListener('error', (e) => logDiag(`${e.message || 'Error'} @ L${e.lineno || 0}`));
+  window.addEventListener('unhandledrejection', (e) => logDiag(`Promise: ${e.reason?.message || e.reason || 'Unknown'}`));
+  $('diagToggleBtn').addEventListener('click', () => $('diagDetail').classList.toggle('hidden'));
+  $('diagCloseBtn').addEventListener('click', () => $('diagBar').classList.add('hidden'));
+
+  let toastTimer = null;
+  function toast(msg, ms = 2500) {
+    const el = $('toast'); el.textContent = msg; el.classList.remove('hidden');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), ms);
+  }
+
+  let confirmCb = null;
+  function askConfirm(title, msg, onYes) {
+    $('confirmTitle').textContent = title; $('confirmMsg').textContent = msg;
+    confirmCb = onYes; $('confirmModal').classList.remove('hidden');
+  }
+  $('confirmCancelBtn').addEventListener('click', () => { $('confirmModal').classList.add('hidden'); confirmCb = null; });
+  $('confirmOkBtn').addEventListener('click', () => { $('confirmModal').classList.add('hidden'); if (confirmCb) confirmCb(); confirmCb = null; });
+
+  function showFb(box, tEl, mEl, ok, title, msg) {
+    box.classList.remove('hidden', 'ok', 'err'); box.classList.add(ok ? 'ok' : 'err');
+    tEl.textContent = title; mEl.textContent = msg;
+  }
+  function setProg(show, txt = '', pct = 0) {
+    $('stageProg').classList.toggle('hidden', !show);
+    if (show) { $('progText').textContent = txt; $('progFill').style.width = `${clamp(pct, 0, 100)}%`; }
+  }
+
+  // ==================== 2. CONSTANTS & STATE ====================
+  const LS_API = 'mb_autocad_api_v6';
+  const LEGACY_RE = /gemini-2\.5-flash(?!-lite)|gemini-2\.0-flash|gemini-1\.5-/i;
+  const IDB_NAME = 'MB_Laser_Studio_DB';
+  const IDB_STORE = 'files';
+
+  const FONT_STACKS = {
+    gothic: "'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Lohit Devanagari', 'Mangal', 'Nirmala UI', 'Devanagari Sangam MN', 'FreeSans', sans-serif",
+    serif:  "'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Mangal', 'Georgia', serif",
+    bold:   "'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Lohit Devanagari', 'Mangal', 'Nirmala UI', 'Devanagari Sangam MN', 'FreeSans', sans-serif"
+  };
+
+  const PROVIDERS = {
+    gemini: { name: 'Google Gemini', short: 'Gemini', def: 'gemini-3.5-flash-lite', presets: ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-2.5-pro'], baseUrl: 'https://generativelanguage.googleapis.com/v1beta' },
+    openai: { name: 'OpenAI Vision', short: 'OpenAI', def: 'gpt-4o-mini', presets: ['gpt-4o-mini', 'gpt-4o'], baseUrl: 'https://api.openai.com/v1' },
+    openrouter: { name: 'OpenRouter', short: 'OpenRouter', def: 'google/gemini-2.5-flash-lite', presets: ['google/gemini-2.5-flash-lite', 'openai/gpt-4o-mini'], baseUrl: 'https://openrouter.ai/api/v1' },
+    groq: { name: 'Groq / Custom OpenAI-Compatible', short: 'Groq', def: 'meta-llama/llama-4-scout-17b-16e-instruct', presets: ['meta-llama/llama-4-scout-17b-16e-instruct'], baseUrl: 'https://api.groq.com/openai/v1' }
+  };
+
+  const defaultTraceParams = () => ({
+    engine: 'outline',
+    isAutoThresh: true,
+    threshold: 155,
+    gapJoin: 0,
+    smoothness: 1,
+    minArea: 6,
+    cornerAngleDeg: 42,
+    epsilon: 0.45,
+    invert: false,
+    autoCutBorder: false
+  });
+
+  const defaultApiCfg = () => ({
+    slot1: 'gemini', slot2: 'none', editProv: 'gemini',
+    providers: {
+      gemini:     { key: '', model: 'gemini-3.5-flash-lite', baseUrl: PROVIDERS.gemini.baseUrl },
+      openai:     { key: '', model: 'gpt-4o-mini', baseUrl: PROVIDERS.openai.baseUrl },
+      openrouter: { key: '', model: 'google/gemini-2.5-flash-lite', baseUrl: PROVIDERS.openrouter.baseUrl },
+      groq:       { key: '', model: 'meta-llama/llama-4-scout-17b-16e-instruct', baseUrl: PROVIDERS.groq.baseUrl }
+    }
+  });
+
+  const state = {
+    viewMode: 'split', sliderPos: 0.5, tool: 'pan',
+    dpr: Math.min(2, window.devicePixelRatio || 1),
+    stageW: 360, stageH: 300, zoom: 1, panX: 0, panY: 0, needsRender: true,
+
+    // Non-destructive image layers
+    rawImageCanvas: null, retouchCanvas: null, compositedWorkingCanvas: null,
+    rawW: 0, rawH: 0,
+
+    // Patches & Live Preview
+    patches: [],
+    previewPatch: null,       // single patch object currently being previewed live
+    batchQueue: [],           // pending queue for batch preview
+    highlightPatchId: null, highlightUntil: 0,
+    draftPatchRect: null,
+
+    // Tracing
+    traceParams: defaultTraceParams(),
+    detectedClass: 'yantra',
+    traceJobId: 0, retraceTimer: null,
+    curves: [], selectedCurveId: null, selectedNodeIdx: -1,
+
+    // Crop & Retouch
+    cropRect: { x: 0.08, y: 0.08, w: 0.84, h: 0.84 }, dragCropHandle: null,
+    brushColor: '#FFFFFF', brushSize: 12, isRetouching: false,
+
+    // Undo / Redo (30-step)
+    history: [], histIdx: -1,
+
+    // Vault & Modal
+    idb: null, memVault: [], vaultFiles: [], modalRec: null,
+
+    // Multi-API
+    apiCfg: defaultApiCfg()
+  };
+
+  // ==================== 3. NAVIGATION & UI HELPERS ====================
+  function switchTab(id) {
+    document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === id));
+    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
+    $('workspace').scrollTop = 0;
+  }
+  document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  $('goTab4Btn').addEventListener('click', () => switchTab('tab4'));
+  $('modeBadgeBtn').addEventListener('click', () => switchTab('tab2'));
+
+  document.querySelectorAll('.v-pill').forEach((b) => {
+    b.addEventListener('click', () => {
+      state.viewMode = b.dataset.view;
+      document.querySelectorAll('.v-pill').forEach((x) => x.classList.toggle('active', x === b));
+      updateTags(); fitToView();
+    });
+  });
+
+  function updateTags() {
+    const l = $('tagL'), r = $('tagR');
+    if (state.viewMode === 'out') { l.classList.add('hidden'); r.classList.remove('hidden'); r.textContent = 'वेक्टर आउटपुट (DXF)'; }
+    else if (state.viewMode === 'overlay') { l.classList.remove('hidden'); r.classList.add('hidden'); l.textContent = 'ओवरले 1:1 (असली + वेक्टर)'; }
+    else if (state.viewMode === 'slider') { l.classList.remove('hidden'); r.classList.remove('hidden'); l.textContent = 'असली'; r.textContent = 'स्लाइडर'; }
+    else { l.classList.remove('hidden'); r.classList.remove('hidden'); l.textContent = '1. असली / पैच की गई इमेज'; r.textContent = '2. वेक्टर आउटपुट (DXF)'; }
+  }
+
+  function setTool(t) {
+    if (t === 'node' && !state.selectedCurveId) { toast('पहले किसी कर्व को चुनें'); t = 'select'; }
+    state.tool = t;
+    const c = $('mainCanvas'); c.className = '';
+    if (t === 'select') c.classList.add('tool-select');
+    if (t === 'node') c.classList.add('tool-node');
+    if (t === 'retouch') c.classList.add('tool-retouch');
+    if (t === 'patchdraw') c.classList.add('tool-patchdraw');
+    document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('active-tool', b.dataset.tool === t));
+    $('retouchSubBar').classList.toggle('hidden', t !== 'retouch');
+    $('cropBar').classList.toggle('hidden', t !== 'crop');
+    const lbl = { pan: '✋ पैन / ज़ूम', select: '🎯 कर्व चुनें', node: '✏️ नोड एडिट', retouch: '🧹 मिटाएं/जोड़ें', crop: '✂️ क्रॉप', patchdraw: '✍️ बॉक्स खींचें' };
+    $('stageToolFab').textContent = lbl[t] || '✋ पैन / ज़ूम';
+    syncCurveBar(); invalidate();
+  }
+  document.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
+  $('stageToolFab').addEventListener('click', () => {
+    const o = ['pan', 'select', 'node', 'retouch']; setTool(o[(o.indexOf(state.tool) + 1) % o.length]);
+  });
+
+  function syncCurveBar() {
+    const cv = state.curves.find((x) => x.id === state.selectedCurveId);
+    $('curveActionBar').classList.toggle('hidden', !cv || !!state.previewPatch);
+    const chip = $('selCurveChip'), hint = $('selCurveHint');
+    if (!cv) { chip.textContent = 'कोई नहीं'; chip.className = 'chip'; hint.textContent = '🎯 कर्व चुनें या ✏️ नोड एडिट मोड चुनकर किसी भी लाइन पर टैप करें।'; return; }
+    chip.textContent = `${cv.layer} • ${cv.pts.length} नोड`;
+    chip.className = cv.layer === 'CUT' ? 'chip err' : 'chip cyan';
+    hint.textContent = `चुना कर्व: ${cv.layer} (${cv.pts.length} नोड)।`;
+  }
+
+  // ==================== 4. DEVANAGARI ANTI-TOFU SANITIZER & ROTATION-AWARE PATCH RENDERER ====================
+  function sanitizeDevanagari(raw) {
+    return String(raw || '')
+      .normalize('NFC')
+      .replace(/[*`#"“”‘’]/g, '')
+      .replace(/[\u200B\uFEFF\u0000-\u001F]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function detectTofuGlyphs(text, fontFamily) {
+    if (!text) return false;
+    try {
+      const c = document.createElement('canvas'); c.width = 28; c.height = 28;
+      const g = c.getContext('2d');
+      g.font = `700 20px ${fontFamily}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const snap = (ch) => {
+        g.clearRect(0, 0, 28, 28); g.fillStyle = '#000'; g.fillText(ch, 14, 14);
+        const d = g.getImageData(0, 0, 28, 28).data;
+        let sig = 0; for (let i = 3; i < d.length; i += 8) sig = (sig * 31 + (d[i] > 20 ? 1 : 0)) | 0;
+        return sig;
+      };
+      const sentinel = snap('\uFFFF');
+      const seen = new Set();
+      for (const ch of text) {
+        if (ch === ' ' || seen.has(ch)) continue;
+        seen.add(ch);
+        if (snap(ch) === sentinel) return true;
+      }
+      return false;
+    } catch (e) { return false; }
+  }
+
+  function sampleOuterRingMedianRgb(srcCanvas, cx, cy, w, h, angleDeg) {
+    const g = srcCanvas.getContext('2d'), W = srcCanvas.width, H = srcCanvas.height;
+    const rad = (angleDeg * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+    const rs = [], gs = [], bs = [];
+    const sample = (lx, ly) => {
+      const ix = clamp(Math.round(cx + lx * cos - ly * sin), 0, W - 1);
+      const iy = clamp(Math.round(cy + lx * sin + ly * cos), 0, H - 1);
+      const d = g.getImageData(ix, iy, 1, 1).data;
+      const lum = 0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2];
+      if (lum >= 140) { rs.push(d[0]); gs.push(d[1]); bs.push(d[2]); }
+    };
+    const hw = w / 2 + 2, hh = h / 2 + 2;
+    for (let i = 0; i <= 12; i++) {
+      const t = -1 + (2 * i) / 12;
+      sample(t * hw, -hh); sample(t * hw, hh);
+      sample(-hw, t * hh); sample(hw, t * hh);
+    }
+    if (!rs.length) return '#FFFFFF';
+    rs.sort((a, b) => a - b); gs.sort((a, b) => a - b); bs.sort((a, b) => a - b);
+    const m = Math.floor(rs.length / 2);
+    return `rgb(${rs[m]},${gs[m]},${bs[m]})`;
+  }
+
+  // Rotation-aware layout & ZERO maxWidth squishing
+  function drawPatchOnContext(ctxTarget, p, srcForBg, isPreview) {
+    const text = sanitizeDevanagari(p.text);
+    if (!text) return;
+    const W = srcForBg ? srcForBg.width : state.rawW;
+    const H = srcForBg ? srcForBg.height : state.rawH;
+    const cx = p.cx * W, cy = p.cy * H;
+    const rawBw = Math.max(8, p.boxW * W), rawBh = Math.max(8, p.boxH * H);
+    const angle = Number(p.angleDeg || 0);
+    const isVert = Math.abs(angle) >= 60 && Math.abs(angle) <= 120;
+
+    // Local coordinates along rotated text baseline
+    const inset = Number(p.insetPx || 0);
+    const usableLen = Math.max(8, (isVert ? Math.max(rawBw, rawBh) : rawBw) - Math.max(0, inset * 2));
+    const usableThick = Math.max(8, (isVert ? Math.min(rawBw, rawBh) : rawBh) - Math.max(0, inset * 2));
+    const eraseW = Math.max(6, usableLen);
+    const eraseH = Math.max(6, usableThick);
+
+    const bg = (p.bgColor && p.bgColor !== 'auto') ? p.bgColor : sampleOuterRingMedianRgb(srcForBg || state.rawImageCanvas, cx, cy, rawBw, rawBh, angle);
+    const family = FONT_STACKS[p.fontStyle || 'gothic'] || FONT_STACKS.gothic;
+    const weight = p.fontStyle === 'bold' ? '700' : '600';
+
+    // Decide optional multi-line wrap ONLY for horizontal boxes with spaces
+    const canWrap = !isVert && (usableThick / usableLen > 0.35) && text.includes(' ');
+    const wrapText = (fSize) => {
+      ctxTarget.font = `${weight} ${fSize}px ${family}`;
+      if (!canWrap) return [text];
+      const words = text.split(' '), lines = [];
+      let cur = words[0];
+      for (let i = 1; i < words.length; i++) {
+        const test = cur + ' ' + words[i];
+        if (ctxTarget.measureText(test).width <= usableLen) cur = test;
+        else { lines.push(cur); cur = words[i]; }
+      }
+      lines.push(cur);
+      return lines;
+    };
+
+    // Iterative font-size shrink loop (NO maxWidth parameter ever!)
+    let fontSize = (p.fontSizeOverride && p.fontSizeOverride > 0)
+      ? Number(p.fontSizeOverride)
+      : Math.min(usableThick * 0.85, 72);
+    let lines = [text];
+    if (!(p.fontSizeOverride && p.fontSizeOverride > 0)) {
+      while (fontSize >= 6) {
+        lines = wrapText(fontSize);
+        ctxTarget.font = `${weight} ${fontSize}px ${family}`;
+        const maxW = Math.max(...lines.map((ln) => ctxTarget.measureText(ln).width));
+        const totalH = lines.length * fontSize * 1.18;
+        if (maxW <= usableLen && totalH <= usableThick) break;
+        fontSize -= 0.5;
+      }
+    } else {
+      lines = wrapText(fontSize);
+    }
+
+    ctxTarget.save();
+    ctxTarget.translate(cx, cy);
+    ctxTarget.rotate((angle * Math.PI) / 180);
+
+    // Paper-matched eraser clamped strictly inside border-safe box
+    ctxTarget.fillStyle = bg;
+    ctxTarget.fillRect(-eraseW / 2, -eraseH / 2, eraseW, eraseH);
+
+    // Crisp Devanagari text WITHOUT maxWidth 4th argument
+    ctxTarget.font = `${weight} ${Math.max(6, fontSize)}px ${family}`;
+    ctxTarget.textAlign = 'center';
+    ctxTarget.textBaseline = 'middle';
+    const lineH = fontSize * 1.18;
+    const startY = -((lines.length - 1) * lineH) / 2;
+    const strokeW = Number(p.strokeBold ?? 0.4);
+    ctxTarget.fillStyle = p.inkColor || '#0a0a0a';
+    ctxTarget.strokeStyle = p.inkColor || '#0a0a0a';
+    ctxTarget.lineJoin = 'round';
+    for (let i = 0; i < lines.length; i++) {
+      const ly = startY + i * lineH;
+      if (strokeW > 0.05) { ctxTarget.lineWidth = strokeW; ctxTarget.strokeText(lines[i], 0, ly); }
+      ctxTarget.fillText(lines[i], 0, ly);
+    }
+
+    if (isPreview) {
+      ctxTarget.strokeStyle = '#F59E0B'; ctxTarget.lineWidth = 2;
+      ctxTarget.setLineDash([5, 3]);
+      ctxTarget.strokeRect(-eraseW / 2, -eraseH / 2, eraseW, eraseH);
+      ctxTarget.setLineDash([]);
+      // Corner resize handle
+      ctxTarget.fillStyle = '#F59E0B';
+      ctxTarget.beginPath(); ctxTarget.arc(eraseW / 2, eraseH / 2, 7, 0, Math.PI * 2); ctxTarget.fill();
+    }
+    ctxTarget.restore();
+  }
+
+  function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+  function rebuildCompositedCanvas() {
+    if (!state.rawImageCanvas) { state.compositedWorkingCanvas = null; return; }
+    const W = state.rawW, H = state.rawH, c = makeCanvas(W, H), g = c.getContext('2d');
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+    g.drawImage(state.rawImageCanvas, 0, 0);
+    if (state.retouchCanvas) g.drawImage(state.retouchCanvas, 0, 0);
+    state.patches.filter((p) => p.committed && p.enabled && p.text).forEach((p) => drawPatchOnContext(g, p, state.rawImageCanvas, false));
+    state.compositedWorkingCanvas = c;
+  }
+
+  // ==================== 5. 120FPS TOUCH VIEWPORT (ZERO setPointerCapture) ====================
+  const canvas = $('mainCanvas'), ctx = canvas.getContext('2d');
+  const invalidate = () => { state.needsRender = true; };
+
+  function resizeStage() {
+    const r = $('stageWrap').getBoundingClientRect();
+    state.dpr = Math.min(2, window.devicePixelRatio || 1);
+    state.stageW = Math.max(100, Math.round(r.width)); state.stageH = Math.max(100, Math.round(r.height));
+    canvas.width = Math.round(state.stageW * state.dpr); canvas.height = Math.round(state.stageH * state.dpr);
+    canvas.style.width = `${state.stageW}px`; canvas.style.height = `${state.stageH}px`;
+    invalidate();
+  }
+
+  function fitToView() {
+    if (!state.rawW || !state.rawH) { state.zoom = 1; state.panX = 0; state.panY = 0; invalidate(); return; }
+    const pw = state.viewMode === 'split' ? (state.stageW / 2) - 14 : state.stageW - 22;
+    const ph = state.stageH - 22;
+    state.zoom = clamp(Math.min(Math.max(20, pw) / state.rawW, Math.max(20, ph) / state.rawH), 0.2, 16);
+    state.panX = 0; state.panY = 0; invalidate();
+  }
+  $('fitBtn').addEventListener('click', fitToView);
+
+  const getPane = (w) => state.viewMode !== 'split' ? { x: 0, y: 0, w: state.stageW, h: state.stageH }
+    : (w === 'l' ? { x: 0, y: 0, w: state.stageW / 2, h: state.stageH } : { x: state.stageW / 2, y: 0, w: state.stageW / 2, h: state.stageH });
+  const i2s = (ix, iy, p) => ({ x: p.x + p.w / 2 + state.panX + (ix - state.rawW / 2) * state.zoom, y: p.y + p.h / 2 + state.panY + (iy - state.rawH / 2) * state.zoom });
+  const s2i = (sx, sy, p) => ({ x: (sx - (p.x + p.w / 2 + state.panX)) / state.zoom + state.rawW / 2, y: (sy - (p.y + p.h / 2 + state.panY)) / state.zoom + state.rawH / 2 });
+
+  function updateTelemetry() {
+    let cut = 0, eng = 0;
+    for (let i = 0; i < state.curves.length; i++) if (state.curves[i].layer === 'CUT') cut++; else eng++;
+    $('cutCount').textContent = cut; $('engCount').textContent = eng;
+    $('zoomLbl').textContent = `${Math.round(state.zoom * 100)}%`;
+    const isC = state.traceParams.engine === 'centerline';
+    const lbl = isC ? 'सिंगल लाइन' : `⚡ Smart Auto (${state.detectedClass === 'photo' ? 'फ़ोटो' : 'यंत्र/मंत्र'})`;
+    $('modeBadgeBtn').textContent = lbl; $('engineChip').textContent = isC ? 'सिंगल लाइन' : 'आउटलाइन (डबल)';
+  }
+
+  function drawCurves(pane, whiteBg) {
+    if (whiteBg) {
+      const tl = i2s(0, 0, pane); ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(tl.x, tl.y, state.rawW * state.zoom, state.rawH * state.zoom);
+    }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 0; i < state.curves.length; i++) {
+      const cv = state.curves[i]; if (!cv.pts || cv.pts.length < 2) continue;
+      ctx.beginPath();
+      const p0 = i2s(cv.pts[0].x, cv.pts[0].y, pane); ctx.moveTo(p0.x, p0.y);
+      for (let j = 1; j < cv.pts.length; j++) { const pj = i2s(cv.pts[j].x, cv.pts[j].y, pane); ctx.lineTo(pj.x, pj.y); }
+      if (cv.closed) ctx.closePath();
+      ctx.strokeStyle = cv.layer === 'CUT' ? '#EF4444' : '#0284c7';
+      ctx.lineWidth = cv.layer === 'CUT' ? 1.65 : 1.25;
+      ctx.stroke();
+    }
+  }
+
+  function drawSelCurve(pane) {
+    const cv = state.curves.find((x) => x.id === state.selectedCurveId);
+    if (!cv || !cv.pts.length) return;
+    ctx.save(); ctx.beginPath();
+    const p0 = i2s(cv.pts[0].x, cv.pts[0].y, pane); ctx.moveTo(p0.x, p0.y);
+    for (let i = 1; i < cv.pts.length; i++) { const pi = i2s(cv.pts[i].x, cv.pts[i].y, pane); ctx.lineTo(pi.x, pi.y); }
+    if (cv.closed) ctx.closePath();
+    ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2.6; ctx.stroke();
+    if (state.tool === 'node') {
+      const step = cv.pts.length > 90 ? Math.ceil(cv.pts.length / 90) : 1;
+      for (let i = 0; i < cv.pts.length; i += step) {
+        const sp = i2s(cv.pts[i].x, cv.pts[i].y, pane), sel = i === state.selectedNodeIdx;
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, sel ? 9 : 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = sel ? 'rgba(245,158,11,0.35)' : '#0b1120'; ctx.fill();
+        ctx.strokeStyle = sel ? '#EF4444' : '#F59E0B'; ctx.lineWidth = 2; ctx.stroke();
+        if (sel) {
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, 17, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(245,158,11,0.75)'; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sp.x - 22, sp.y); ctx.lineTo(sp.x + 22, sp.y); ctx.moveTo(sp.x, sp.y - 22); ctx.lineTo(sp.x, sp.y + 22); ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawStageOverlays(pane) {
+    // Live Preview Patch rendered strictly in viewport image space
+    if (state.previewPatch && state.rawImageCanvas) {
+      const tl = i2s(0, 0, pane);
+      ctx.save(); ctx.translate(tl.x, tl.y); ctx.scale(state.zoom, state.zoom);
+      drawPatchOnContext(ctx, state.previewPatch, state.rawImageCanvas, true);
+      ctx.restore();
+    }
+    // Highlight blinking patch box
+    const now = performance.now();
+    if (state.highlightPatchId && now < state.highlightUntil) {
+      const p = state.patches.find((x) => x.id === state.highlightPatchId);
+      if (p) {
+        const c = i2s(p.cx * state.rawW, p.cy * state.rawH, pane);
+        const blink = Math.sin(now / 110) > -0.2;
+        ctx.save(); ctx.translate(c.x, c.y); ctx.rotate((p.angleDeg * Math.PI) / 180);
+        const isV = Math.abs(p.angleDeg) >= 60 && Math.abs(p.angleDeg) <= 120;
+        const bw = (isV ? Math.max(p.boxW * state.rawW, p.boxH * state.rawH) : p.boxW * state.rawW) * state.zoom;
+        const bh = (isV ? Math.min(p.boxW * state.rawW, p.boxH * state.rawH) : p.boxH * state.rawH) * state.zoom;
+        ctx.fillStyle = blink ? 'rgba(245,158,11,0.22)' : 'rgba(245,158,11,0.06)'; ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+        ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = blink ? 3 : 1.5; ctx.setLineDash([6, 4]); ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
+        ctx.restore(); invalidate();
+      }
+    }
+    if (state.draftPatchRect) {
+      const r = state.draftPatchRect, tl = i2s(r.x * state.rawW, r.y * state.rawH, pane), br = i2s((r.x + r.w) * state.rawW, (r.y + r.h) * state.rawH, pane);
+      ctx.save(); ctx.fillStyle = 'rgba(14,165,233,0.18)'; ctx.fillRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y);
+      ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2; ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y); ctx.restore();
+    }
+    if (state.tool === 'crop') {
+      const r = state.cropRect, tl = i2s(r.x * state.rawW, r.y * state.rawH, pane), br = i2s((r.x + r.w) * state.rawW, (r.y + r.h) * state.rawH, pane);
+      ctx.save(); ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.strokeRect(tl.x, tl.y, br.x - tl.x, br.y - tl.y); ctx.setLineDash([]);
+      [[tl.x,tl.y],[br.x,tl.y],[tl.x,br.y],[br.x,br.y]].forEach(([hx,hy]) => {
+        ctx.beginPath(); ctx.arc(hx, hy, 8, 0, Math.PI * 2); ctx.fillStyle = '#F59E0B'; ctx.fill(); ctx.strokeStyle = '#0b1120'; ctx.lineWidth = 2; ctx.stroke();
+      }); ctx.restore();
+    }
+  }
+
+  function renderFrame() {
+    if (!state.needsRender) return; state.needsRender = false;
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    ctx.clearRect(0, 0, state.stageW, state.stageH);
+    if (!state.rawImageCanvas) {
+      ctx.fillStyle = 'rgba(148,163,184,0.72)'; ctx.font = 'bold 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('कोई भी यंत्र, मंत्र, लाइन आर्ट या फ़ोटो चुनें', state.stageW / 2, state.stageH / 2);
+      updateTelemetry(); return;
+    }
+    const src = state.compositedWorkingCanvas || state.rawImageCanvas;
+    if (state.viewMode === 'split') {
+      const lp = getPane('l'), rp = getPane('r');
+      ctx.save(); ctx.beginPath(); ctx.rect(lp.x, lp.y, lp.w, lp.h); ctx.clip();
+      const tll = i2s(0, 0, lp); ctx.drawImage(src, tll.x, tll.y, state.rawW * state.zoom, state.rawH * state.zoom);
+      drawStageOverlays(lp); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(rp.x, rp.y, rp.w, rp.h); ctx.clip();
+      drawCurves(rp, true); drawSelCurve(rp); ctx.restore();
+      ctx.strokeStyle = 'rgba(245,158,11,0.55)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(lp.w, 0); ctx.lineTo(lp.w, state.stageH); ctx.stroke();
+    } else if (state.viewMode === 'overlay') {
+      const p = getPane('out'), tl = i2s(0, 0, p);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(tl.x, tl.y, state.rawW * state.zoom, state.rawH * state.zoom);
+      ctx.save(); ctx.globalAlpha = 0.30; ctx.drawImage(src, tl.x, tl.y, state.rawW * state.zoom, state.rawH * state.zoom); ctx.restore();
+      drawCurves(p, false); drawSelCurve(p); drawStageOverlays(p);
+    } else if (state.viewMode === 'slider') {
+      const p = getPane('out'), sx = state.sliderPos * state.stageW, tl = i2s(0, 0, p);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, sx, state.stageH); ctx.clip();
+      ctx.drawImage(src, tl.x, tl.y, state.rawW * state.zoom, state.rawH * state.zoom); drawStageOverlays(p); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(sx, 0, state.stageW - sx, state.stageH); ctx.clip();
+      drawCurves(p, true); drawSelCurve(p); ctx.restore();
+      ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, state.stageH); ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx, state.stageH / 2, 13, 0, Math.PI * 2); ctx.fillStyle = '#F59E0B'; ctx.fill(); ctx.strokeStyle = '#0b1120'; ctx.lineWidth = 2; ctx.stroke();
+    } else {
+      const p = getPane('out'); drawCurves(p, true); drawSelCurve(p); drawStageOverlays(p);
+    }
+    updateTelemetry();
+  }
+  function loop() { renderFrame(); requestAnimationFrame(loop); }
+
+  // Touch & Pointer (live getBoundingClientRect inside EVERY handler, zero setPointerCapture)
+  const pts = new Map();
+  let pinchDist = 0, lastTap = 0, dragKind = null;
+  let dStart = { x: 0, y: 0, panX: 0, panY: 0, ix: 0, iy: 0 };
+  const localXY = (cx, cy) => { const r = canvas.getBoundingClientRect(); return { x: cx - r.left, y: cy - r.top }; };
+  const activePane = (px) => state.viewMode === 'split' ? (px < state.stageW / 2 ? getPane('l') : getPane('r')) : getPane('out');
+
+  function hitCurve(px, py, pane) {
+    let bestId = null, bestD = 26;
+    for (let i = 0; i < state.curves.length; i++) {
+      const cv = state.curves[i], stp = Math.max(1, Math.floor(cv.pts.length / 80));
+      for (let j = 0; j < cv.pts.length; j += stp) {
+        const sp = i2s(cv.pts[j].x, cv.pts[j].y, pane), d = Math.hypot(sp.x - px, sp.y - py);
+        if (d < bestD) { bestD = d; bestId = cv.id; }
+      }
+    }
+    return bestId;
+  }
+  function hitNode(px, py, pane) {
+    const cv = state.curves.find((x) => x.id === state.selectedCurveId); if (!cv) return -1;
+    let best = -1, bestD = 28;
+    for (let i = 0; i < cv.pts.length; i++) {
+      const sp = i2s(cv.pts[i].x, cv.pts[i].y, pane), d = Math.hypot(sp.x - px, sp.y - py);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+  function hitCrop(px, py, pane) {
+    const r = state.cropRect, tl = i2s(r.x * state.rawW, r.y * state.rawH, pane), br = i2s((r.x + r.w) * state.rawW, (r.y + r.h) * state.rawH, pane);
+    for (const [n, hx, hy] of [['nw',tl.x,tl.y],['ne',br.x,tl.y],['sw',tl.x,br.y],['se',br.x,br.y]]) if (Math.hypot(px - hx, py - hy) < 26) return n;
+    return null;
+  }
+  function paintRetouch(ix, iy) {
+    if (!state.retouchCanvas) return;
+    const g = state.retouchCanvas.getContext('2d'); g.fillStyle = state.brushColor;
+    g.beginPath(); g.arc(ix, iy, state.brushSize * 0.5, 0, Math.PI * 2); g.fill();
+    rebuildCompositedCanvas(); invalidate();
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const p = localXY(e.clientX, e.clientY); pts.set(e.pointerId, p);
+    if (pts.size === 2) { const a = Array.from(pts.values()); pinchDist = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); dragKind = 'pinch'; return; }
+    const now = Date.now(); if (now - lastTap < 280 && state.tool === 'pan' && !state.previewPatch) { fitToView(); lastTap = 0; return; } lastTap = now;
+    const pane = activePane(p.x), ip = s2i(p.x, p.y, pane);
+    dStart = { x: p.x, y: p.y, panX: state.panX, panY: state.panY, ix: ip.x, iy: ip.y };
+
+    if (state.previewPatch && state.rawImageCanvas) {
+      const pp = state.previewPatch, pc = i2s(pp.cx * state.rawW, pp.cy * state.rawH, pane);
+      if (Math.hypot(p.x - pc.x, p.y - pc.y) < Math.max(36, Math.max(pp.boxW * state.rawW, pp.boxH * state.rawH) * state.zoom * 0.55)) {
+        dragKind = 'previewmove'; return;
+      }
+    }
+    if (state.viewMode === 'slider' && Math.abs(p.x - state.sliderPos * state.stageW) < 24) { dragKind = 'slider'; return; }
+    if (state.tool === 'crop' && state.rawImageCanvas) { const h = hitCrop(p.x, p.y, pane); if (h) { dragKind = 'crop'; state.dragCropHandle = h; return; } }
+    if (state.tool === 'patchdraw' && state.rawImageCanvas) { dragKind = 'patchdraw'; state.draftPatchRect = { x: clamp(ip.x / state.rawW, 0, 1), y: clamp(ip.y / state.rawH, 0, 1), w: 0.02, h: 0.02 }; invalidate(); return; }
+    if (state.tool === 'retouch' && state.rawImageCanvas) { dragKind = 'retouch'; state.isRetouching = true; paintRetouch(ip.x, ip.y); return; }
+    if (state.tool === 'node' && state.selectedCurveId) { const ni = hitNode(p.x, p.y, pane); if (ni >= 0) { state.selectedNodeIdx = ni; dragKind = 'node'; invalidate(); return; } }
+    if (state.tool === 'select' && state.curves.length) { const cid = hitCurve(p.x, p.y, pane); state.selectedCurveId = cid; state.selectedNodeIdx = -1; syncCurveBar(); invalidate(); if (cid) { dragKind = 'none'; return; } }
+    dragKind = 'pan';
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    const p = localXY(e.clientX, e.clientY); pts.set(e.pointerId, p);
+    if (pts.size === 2 && dragKind === 'pinch') {
+      const a = Array.from(pts.values()), d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      if (pinchDist > 5) { state.zoom = clamp(state.zoom * (d / pinchDist), 0.2, 16); invalidate(); } pinchDist = d; return;
+    }
+    if (dragKind === 'slider') { state.sliderPos = clamp(p.x / state.stageW, 0.05, 0.95); invalidate(); return; }
+    if (dragKind === 'pan') { state.panX = dStart.panX + (p.x - dStart.x); state.panY = dStart.panY + (p.y - dStart.y); invalidate(); return; }
+    const pane = activePane(p.x), ip = s2i(p.x, p.y, pane);
+    if (dragKind === 'previewmove' && state.previewPatch) {
+      state.previewPatch.cx = clamp(ip.x / state.rawW, 0.03, 0.97);
+      state.previewPatch.cy = clamp(ip.y / state.rawH, 0.03, 0.97);
+      invalidate(); return;
+    }
+    if (dragKind === 'crop' && state.dragCropHandle) {
+      const nx = clamp(ip.x / state.rawW, 0, 1), ny = clamp(ip.y / state.rawH, 0, 1), r = state.cropRect;
+      if (state.dragCropHandle === 'nw') { r.w += r.x - nx; r.h += r.y - ny; r.x = nx; r.y = ny; }
+      if (state.dragCropHandle === 'ne') { r.w = nx - r.x; r.h += r.y - ny; r.y = ny; }
+      if (state.dragCropHandle === 'sw') { r.w += r.x - nx; r.x = nx; r.h = ny - r.y; }
+      if (state.dragCropHandle === 'se') { r.w = nx - r.x; r.h = ny - r.y; }
+      r.w = clamp(r.w, 0.06, 1 - r.x); r.h = clamp(r.h, 0.06, 1 - r.y); invalidate(); return;
+    }
+    if (dragKind === 'patchdraw' && state.draftPatchRect) {
+      const x1 = clamp(dStart.ix / state.rawW, 0, 1), y1 = clamp(dStart.iy / state.rawH, 0, 1);
+      const x2 = clamp(ip.x / state.rawW, 0, 1), y2 = clamp(ip.y / state.rawH, 0, 1);
+      state.draftPatchRect = { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.max(0.02, Math.abs(x2 - x1)), h: Math.max(0.02, Math.abs(y2 - y1)) };
+      invalidate(); return;
+    }
+    if (dragKind === 'retouch' && state.isRetouching) { paintRetouch(ip.x, ip.y); return; }
+    if (dragKind === 'node' && state.selectedCurveId && state.selectedNodeIdx >= 0) {
+      const cv = state.curves.find((x) => x.id === state.selectedCurveId);
+      if (cv && cv.pts[state.selectedNodeIdx]) { cv.pts[state.selectedNodeIdx].x = clamp(ip.x, 0, state.rawW); cv.pts[state.selectedNodeIdx].y = clamp(ip.y, 0, state.rawH); invalidate(); }
+    }
+  });
+
+  function onPEnd(e) {
+    pts.delete(e.pointerId);
+    if (dragKind === 'node') pushHistory();
+    if (dragKind === 'retouch' && state.isRetouching) { state.isRetouching = false; pushHistory(); scheduleRetrace(80); }
+    if (dragKind === 'patchdraw' && state.draftPatchRect) {
+      const r = state.draftPatchRect; state.draftPatchRect = null; setTool('pan');
+      const isVert = r.h > r.w * 1.45;
+      openPreviewPatch({
+        id: `pm_${Date.now()}`, cx: r.x + r.w / 2, cy: r.y + r.h / 2, boxW: r.w, boxH: r.h,
+        angleDeg: isVert ? -90 : 0, text: '', oldText: '', note: 'मैन्युअल पैच',
+        fontStyle: 'gothic', fontSizeOverride: 0, strokeBold: 0.4, insetPx: 0,
+        bgColor: 'auto', inkColor: '#0a0a0a', committed: false, enabled: true, status: 'pending'
+      });
+    }
+    if (pts.size === 0) { dragKind = null; state.dragCropHandle = null; }
+  }
+  canvas.addEventListener('pointerup', onPEnd);
+  canvas.addEventListener('pointercancel', onPEnd);
+  canvas.addEventListener('wheel', (e) => { e.preventDefault(); state.zoom = clamp(state.zoom * (e.deltaY < 0 ? 1.12 : 0.89), 0.2, 16); invalidate(); }, { passive: false });
+
+  // ==================== 6. LIVE PREVIEW-FIRST PATCH BAR & LOCAL SCOPED RE-TRACE ====================
+  function openPreviewPatch(pObj) {
+    state.previewPatch = { ...pObj };
+    $('pvText').value = sanitizeDevanagari(pObj.text || '');
+    $('pvRot').value = pObj.angleDeg || 0; $('pvRotVal').textContent = `${pObj.angleDeg || 0}°`;
+    $('pvAngleBadge').textContent = `${pObj.angleDeg || 0}°`;
+    $('pvFontSize').value = pObj.fontSizeOverride || 0; $('pvFontVal').textContent = pObj.fontSizeOverride > 0 ? `${pObj.fontSizeOverride}px` : 'ऑटो';
+    $('pvInset').value = pObj.insetPx ?? 0; $('pvInsetVal').textContent = `${pObj.insetPx ?? 0}px`;
+    $('pvBold').value = pObj.strokeBold ?? 0.4; $('pvBoldVal').textContent = String(pObj.strokeBold ?? 0.4);
+    $('pvFontStyle').value = pObj.fontStyle || 'gothic';
+    $('pvBgMode').value = pObj.bgColor || 'auto';
+    updatePvTofuWarning();
+    $('patchPreviewBar').classList.remove('hidden');
+    $('curveActionBar').classList.add('hidden');
+    // Zoom nicely onto patch
+    const pane = state.viewMode === 'split' ? getPane('l') : getPane('out');
+    state.zoom = clamp((pane.w * 0.55) / Math.max(40, Math.max(pObj.boxW * state.rawW, pObj.boxH * state.rawH)), 1.2, 6);
+    state.panX = -((pObj.cx - 0.5) * state.rawW * state.zoom);
+    state.panY = -((pObj.cy - 0.5) * state.rawH * state.zoom);
+    invalidate();
+  }
+
+  function updatePvTofuWarning() {
+    if (!state.previewPatch) return;
+    const warn = detectTofuGlyphs(sanitizeDevanagari(state.previewPatch.text), FONT_STACKS[state.previewPatch.fontStyle || 'gothic']);
+    state.previewPatch.tofuWarning = warn;
+    $('pvTofuWarn').classList.toggle('hidden', !warn);
+  }
+
+  $('pvText').addEventListener('input', (e) => { if (state.previewPatch) { state.previewPatch.text = sanitizeDevanagari(e.target.value); updatePvTofuWarning(); invalidate(); } });
+  $('pvRot').addEventListener('input', (e) => { if (state.previewPatch) { state.previewPatch.angleDeg = Number(e.target.value); $('pvRotVal').textContent = `${e.target.value}°`; $('pvAngleBadge').textContent = `${e.target.value}°`; invalidate(); } });
+  document.querySelectorAll('.pv-ang').forEach((b) => b.addEventListener('click', () => {
+    if (!state.previewPatch) return;
+    const a = Number(b.dataset.ang); state.previewPatch.angleDeg = a;
+    $('pvRot').value = a; $('pvRotVal').textContent = `${a}°`; $('pvAngleBadge').textContent = `${a}°`; invalidate();
+  }));
+  $('pvFontSize').addEventListener('input', (e) => { if (state.previewPatch) { state.previewPatch.fontSizeOverride = Number(e.target.value); $('pvFontVal').textContent = e.target.value > 0 ? `${e.target.value}px` : 'ऑटो'; invalidate(); } });
+  $('pvInset').addEventListener('input', (e) => { if (state.previewPatch) { state.previewPatch.insetPx = Number(e.target.value); $('pvInsetVal').textContent = `${e.target.value}px`; invalidate(); } });
+  $('pvBold').addEventListener('input', (e) => { if (state.previewPatch) { state.previewPatch.strokeBold = Number(e.target.value); $('pvBoldVal').textContent = e.target.value; invalidate(); } });
+  $('pvFontStyle').addEventListener('change', (e) => { if (state.previewPatch) { state.previewPatch.fontStyle = e.target.value; updatePvTofuWarning(); invalidate(); } });
+  $('pvBgMode').addEventListener('change', (e) => { if (state.previewPatch) { state.previewPatch.bgColor = e.target.value; invalidate(); } });
+
+  $('pvCancelBtn').addEventListener('click', () => {
+    state.previewPatch = null; state.batchQueue = [];
+    $('patchPreviewBar').classList.add('hidden'); syncCurveBar(); invalidate();
+  });
+
+  // LOCAL SCOPED PATCH RE-TRACE (Leaves the rest of the Yantra 100% untouched!)
+  function commitPatchLocalRetrace(pObj) {
+    pushHistory();
+    pObj.text = sanitizeDevanagari(pObj.text);
+    pObj.committed = true; pObj.enabled = true; pObj.status = 'fixed';
+    const existing = state.patches.findIndex((x) => x.id === pObj.id);
+    if (existing >= 0) state.patches[existing] = pObj; else state.patches.unshift(pObj);
+
+    rebuildCompositedCanvas();
+
+    // Compute exact global bounding box of the patch region (+6px margin)
+    const cx = pObj.cx * state.rawW, cy = pObj.cy * state.rawH;
+    const hw = (pObj.boxW * state.rawW) / 2 + 6, hh = (pObj.boxH * state.rawH) / 2 + 6;
+    const x0 = clamp(Math.floor(cx - hw), 0, state.rawW - 1);
+    const y0 = clamp(Math.floor(cy - hh), 0, state.rawH - 1);
+    const x1 = clamp(Math.ceil(cx + hw), x0 + 8, state.rawW);
+    const y1 = clamp(Math.ceil(cy + hh), y0 + 8, state.rawH);
+    const rW = x1 - x0, rH = y1 - y0;
+
+    // 1. Remove ONLY old curves whose bounding-box center falls strictly inside this patch box
+    state.curves = state.curves.filter((cv) => {
+      if (!cv.pts.length) return false;
+      let mnx = Infinity, mny = Infinity, mxx = -Infinity, mxy = -Infinity;
+      for (let i = 0; i < cv.pts.length; i++) {
+        const pt = cv.pts[i];
+        if (pt.x < mnx) mnx = pt.x; if (pt.x > mxx) mxx = pt.x;
+        if (pt.y < mny) mny = pt.y; if (pt.y > mxy) mxy = pt.y;
+      }
+      const bCx = (mnx + mxx) * 0.5, bCy = (mny + mxy) * 0.5;
+      return !(bCx >= x0 && bCx <= x1 && bCy >= y0 && bCy <= y1);
+    });
+
+    // 2. Trace ONLY the padded dirty patch region at exact scale
+    const regC = makeCanvas(rW, rH), rg = regC.getContext('2d');
+    rg.fillStyle = '#FFFFFF'; rg.fillRect(0, 0, rW, rH);
+    rg.drawImage(state.compositedWorkingCanvas, x0, y0, rW, rH, 0, 0, rW, rH);
+    const rgba = rg.getImageData(0, 0, rW, rH).data;
+    const gray = new Float32Array(rW * rH);
+    for (let i = 0; i < rW * rH; i++) gray[i] = 0.299 * rgba[i * 4] + 0.587 * rgba[i * 4 + 1] + 0.114 * rgba[i * 4 + 2];
+
+    const tp = state.traceParams;
+    const localCurves = traceOutlineExact(gray, rW, rH, tp.threshold || 155, 1, 1, Math.min(tp.minArea, 4), Math.min(tp.smoothness, 1), Math.min(tp.epsilon, 0.35));
+    for (let i = 0; i < localCurves.length; i++) {
+      const lc = localCurves[i];
+      lc.pts = lc.pts.map((pt) => ({ x: pt.x + x0, y: pt.y + y0 }));
+      lc.layer = 'ENGRAVE';
+      state.curves.push(lc);
+    }
+    renderJanchCards();
+    invalidate();
+  }
+
+  $('pvCommitBtn').addEventListener('click', () => {
+    if (!state.previewPatch) return;
+    if (!sanitizeDevanagari(state.previewPatch.text)) return toast('कृपया सही मंत्र लिखें');
+    const pObj = { ...state.previewPatch };
+    state.previewPatch = null;
+    $('patchPreviewBar').classList.add('hidden');
+    commitPatchLocalRetrace(pObj);
+    toast('✔️ सिर्फ़ पैच हिस्सा अपडेट हुआ — बाकी यंत्र सुरक्षित है!');
+    if (state.batchQueue.length > 0) {
+      const nxt = state.batchQueue.shift();
+      setTimeout(() => openPreviewPatch(nxt), 260);
+    }
+  });
+
+  // ==================== 7. IMAGE UPLOAD & TRANSFORM ====================
+  function loadImageFile(file) {
+    if (!file || !file.type.startsWith('image/')) return toast('सही इमेज फ़ाइल चुनें');
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.max(img.naturalWidth, img.naturalHeight) > 2200 ? 2200 / Math.max(img.naturalWidth, img.naturalHeight) : 1;
+        const w = Math.max(32, Math.round(img.naturalWidth * sc)), h = Math.max(32, Math.round(img.naturalHeight * sc));
+        const raw = makeCanvas(w, h), g = raw.getContext('2d');
+        g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+        state.rawImageCanvas = raw; state.retouchCanvas = makeCanvas(w, h); state.rawW = w; state.rawH = h;
+        state.patches = []; state.previewPatch = null; $('patchPreviewBar').classList.add('hidden');
+        state.selectedCurveId = null; state.traceParams = defaultTraceParams();
+        $('janchSection').classList.add('hidden');
+        syncTraceUI(); syncAspect(w, h); rebuildCompositedCanvas(); fitToView(); runTracePipeline();
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+  $('pickImgBtn').addEventListener('click', () => $('imgInput').click());
+  $('imgInput').addEventListener('change', (e) => { if (e.target.files?.[0]) loadImageFile(e.target.files[0]); e.target.value = ''; });
+  const dz = $('dropzone');
+  dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('drag'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+  dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('drag'); if (e.dataTransfer.files?.[0]) loadImageFile(e.dataTransfer.files[0]); });
+  window.addEventListener('paste', (e) => { for (const it of (e.clipboardData?.items || [])) if (it.type.startsWith('image/')) { loadImageFile(it.getAsFile()); break; } });
+
+  $('imgCropBtn').addEventListener('click', () => { if (!state.rawImageCanvas) return toast('पहले इमेज अपलोड करें'); state.cropRect = { x: 0.08, y: 0.08, w: 0.84, h: 0.84 }; setTool(state.tool === 'crop' ? 'pan' : 'crop'); });
+  $('cropCancelBtn').addEventListener('click', () => setTool('pan'));
+  $('cropApplyBtn').addEventListener('click', () => {
+    const r = state.cropRect, sx = Math.round(r.x * state.rawW), sy = Math.round(r.y * state.rawH);
+    const sw = Math.max(24, Math.round(r.w * state.rawW)), sh = Math.max(24, Math.round(r.h * state.rawH));
+    const nr = makeCanvas(sw, sh), ng = nr.getContext('2d'); ng.fillStyle = '#FFFFFF'; ng.fillRect(0, 0, sw, sh);
+    ng.drawImage(state.rawImageCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+    state.rawImageCanvas = nr; state.retouchCanvas = makeCanvas(sw, sh); state.rawW = sw; state.rawH = sh; state.patches = [];
+    setTool('pan'); syncAspect(sw, sh); rebuildCompositedCanvas(); fitToView(); runTracePipeline();
+  });
+  $('imgRotBtn').addEventListener('click', () => {
+    if (!state.rawImageCanvas) return;
+    const w = state.rawH, h = state.rawW, nr = makeCanvas(w, h), g = nr.getContext('2d');
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); g.translate(w / 2, h / 2); g.rotate(Math.PI / 2); g.drawImage(state.rawImageCanvas, -state.rawW / 2, -state.rawH / 2);
+    state.rawImageCanvas = nr; state.retouchCanvas = makeCanvas(w, h); state.rawW = w; state.rawH = h; syncAspect(w, h); rebuildCompositedCanvas(); fitToView(); runTracePipeline();
+  });
+  $('imgMirBtn').addEventListener('click', () => {
+    if (!state.rawImageCanvas) return;
+    const nr = makeCanvas(state.rawW, state.rawH), g = nr.getContext('2d');
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, state.rawW, state.rawH); g.translate(state.rawW, 0); g.scale(-1, 1); g.drawImage(state.rawImageCanvas, 0, 0);
+    state.rawImageCanvas = nr; rebuildCompositedCanvas(); runTracePipeline();
+  });
+  $('imgTrimBtn').addEventListener('click', () => {
+    if (!state.rawImageCanvas) return;
+    const w = state.rawW, h = state.rawH, d = state.rawImageCanvas.getContext('2d').getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4; if (d[i + 3] > 32 && (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) < 238) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    if (x1 <= x0 || y1 <= y0) return;
+    x0 = Math.max(0, x0 - 10); y0 = Math.max(0, y0 - 10); x1 = Math.min(w - 1, x1 + 10); y1 = Math.min(h - 1, y1 + 10);
+    const nw = x1 - x0 + 1, nh = y1 - y0 + 1, nr = makeCanvas(nw, nh), ng = nr.getContext('2d');
+    ng.fillStyle = '#FFFFFF'; ng.fillRect(0, 0, nw, nh); ng.drawImage(state.rawImageCanvas, x0, y0, nw, nh, 0, 0, nw, nh);
+    state.rawImageCanvas = nr; state.retouchCanvas = makeCanvas(nw, nh); state.rawW = nw; state.rawH = nh; syncAspect(nw, nh); rebuildCompositedCanvas(); fitToView(); runTracePipeline();
+  });
+
+  // Retouch brush
+  $('brushEraseBtn').addEventListener('click', () => { state.brushColor = '#FFFFFF'; $('brushEraseBtn').classList.add('active-tool'); $('brushDrawBtn').classList.remove('active-tool'); });
+  $('brushDrawBtn').addEventListener('click', () => { state.brushColor = '#000000'; $('brushDrawBtn').classList.add('active-tool'); $('brushEraseBtn').classList.remove('active-tool'); });
+  $('brushSizeRange').addEventListener('input', (e) => { state.brushSize = Number(e.target.value); $('brushSizeVal').textContent = `${state.brushSize} px`; });
+  $('clearRetouchBtn').addEventListener('click', () => { if (!state.retouchCanvas) return; state.retouchCanvas.getContext('2d').clearRect(0, 0, state.rawW, state.rawH); rebuildCompositedCanvas(); pushHistory(); runTracePipeline(); });
+
+  // ==================== 8. DUAL-ENGINE EXACT MATHEMATICAL TRACER ====================
+  function scheduleRetrace(ms = 140) { clearTimeout(state.retraceTimer); state.retraceTimer = setTimeout(runTracePipeline, ms); }
+
+  function boxBlur(src, W, H, rad) {
+    const tmp = new Float32Array(W * H), out = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) {
+      const r = y * W; let s = 0, c = 0;
+      for (let x = 0; x <= Math.min(rad, W - 1); x++) { s += src[r + x]; c++; }
+      for (let x = 0; x < W; x++) { tmp[r + x] = s / c; if (x + rad + 1 < W) { s += src[r + x + rad + 1]; c++; } if (x - rad >= 0) { s -= src[r + x - rad]; c--; } }
+    }
+    for (let x = 0; x < W; x++) {
+      let s = 0, c = 0;
+      for (let y = 0; y <= Math.min(rad, H - 1); y++) { s += tmp[y * W + x]; c++; }
+      for (let y = 0; y < H; y++) { out[y * W + x] = s / c; if (y + rad + 1 < H) { s += tmp[(y + rad + 1) * W + x]; c++; } if (y - rad >= 0) { s -= tmp[(y - rad) * W + x]; c--; } }
+    }
+    return out;
+  }
+
+  function analyzeGray(gray, W, H) {
+    const N = W * H, hist = new Uint32Array(256);
+    for (let i = 0; i < N; i++) hist[clamp(Math.round(gray[i]), 0, 255)]++;
+    let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
+    let sB = 0, wB = 0, maxV = -1, otsu = 150;
+    for (let t = 0; t < 256; t++) {
+      wB += hist[t]; if (!wB) continue; const wF = N - wB; if (!wF) break;
+      sB += t * hist[t]; const d = sB / wB - (sum - sB) / wF, v = wB * wF * d * d;
+      if (v > maxV) { maxV = v; otsu = t; }
+    }
+    // 4x4 grid background luminance check
+    const cellMeans = [];
+    const cw = Math.max(1, Math.floor(W / 4)), ch = Math.max(1, Math.floor(H / 4));
+    for (let gy = 0; gy < 4; gy++) for (let gx = 0; gx < 4; gx++) {
+      const vals = [];
+      for (let y = gy * ch; y < Math.min(H, (gy + 1) * ch); y += 3)
+        for (let x = gx * cw; x < Math.min(W, (gx + 1) * cw); x += 3) vals.push(gray[y * W + x]);
+      vals.sort((a, b) => a - b);
+      if (vals.length) cellMeans.push(vals[Math.floor(vals.length * 0.85)]);
+    }
+    const bgL = cellMeans.reduce((a, b) => a + b, 0) / Math.max(1, cellMeans.length);
+    const bgStd = Math.sqrt(cellMeans.reduce((a, b) => a + (b - bgL) ** 2, 0) / Math.max(1, cellMeans.length));
+    return { bgL, bgStd, otsu };
+  }
+
+  function shoelace(pts) {
+    let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p.x * q.y - q.x * p.y; } return a * 0.5;
+  }
+
+  function smoothCornerLocked(pts, closed, passes, cornerDeg) {
+    if (passes <= 0 || pts.length < 4) return pts;
+    const cosLock = Math.cos(((cornerDeg || 42) * Math.PI) / 180);
+    let cur = pts;
+    for (let p = 0; p < passes; p++) {
+      const n = cur.length, nxt = new Array(n);
+      for (let i = 0; i < n; i++) {
+        if (!closed && (i === 0 || i === n - 1)) { nxt[i] = cur[i]; continue; }
+        const a = cur[(i - 1 + n) % n], b = cur[i], c = cur[(i + 1) % n];
+        const l1 = Math.hypot(b.x - a.x, b.y - a.y), l2 = Math.hypot(c.x - b.x, c.y - b.y);
+        if (l1 > 1e-4 && l2 > 1e-4) {
+          const dot = ((b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y)) / (l1 * l2);
+          if (dot > cosLock) { nxt[i] = { x: 0.2 * a.x + 0.6 * b.x + 0.2 * c.x, y: 0.2 * a.y + 0.6 * b.y + 0.2 * c.y }; continue; }
+        }
+        nxt[i] = b;
+      }
+      cur = nxt;
+    }
+    return cur;
+  }
+
+  function rdpOpen(pts, eps) {
+    const n = pts.length; if (n <= 2 || eps <= 0) return pts.slice();
+    const epsSq = eps * eps, keep = new Uint8Array(n); keep[0] = 1; keep[n - 1] = 1;
+    const stack = [[0, n - 1]];
+    while (stack.length) {
+      const [s, e] = stack.pop(); if (e - s <= 1) continue;
+      const ax = pts[s].x, ay = pts[s].y, dx = pts[e].x - ax, dy = pts[e].y - ay, l2 = dx * dx + dy * dy;
+      let maxD = -1, idx = -1;
+      for (let i = s + 1; i < e; i++) {
+        const t = l2 < 1e-8 ? 0 : clamp(((pts[i].x - ax) * dx + (pts[i].y - ay) * dy) / l2, 0, 1);
+        const dSq = (pts[i].x - (ax + t * dx)) ** 2 + (pts[i].y - (ay + t * dy)) ** 2;
+        if (dSq > maxD) { maxD = dSq; idx = i; }
+      }
+      if (maxD > epsSq && idx !== -1) { keep[idx] = 1; stack.push([s, idx], [idx, e]); }
+    }
+    const out = []; for (let i = 0; i < n; i++) if (keep[i]) out.push(pts[i]); return out;
+  }
+
+  function rdpClosed(pts, eps) {
+    if (pts.length <= 4 || eps <= 0) return pts.slice();
+    let far = 1, maxD = -1;
+    for (let i = 1; i < pts.length; i++) { const d = (pts[i].x - pts[0].x) ** 2 + (pts[i].y - pts[0].y) ** 2; if (d > maxD) { maxD = d; far = i; } }
+    const a = rdpOpen(pts.slice(0, far + 1), eps), b = rdpOpen([...pts.slice(far), pts[0]], eps);
+    const m = [...a.slice(0, -1), ...b.slice(0, -1)]; return m.length >= 3 ? m : pts.slice();
+  }
+
+  // Optional 1px directional gap bridging
+  function bridgeGaps(bin, W, H, passes) {
+    for (let p = 0; p < passes; p++) {
+      const add = [];
+      for (let y = 1; y < H - 1; y++) {
+        const r = y * W;
+        for (let x = 1; x < W - 1; x++) {
+          const i = r + x; if (bin[i]) continue;
+          if ((bin[i - 1] && bin[i + 1]) || (bin[i - W] && bin[i + W])) add.push(i);
+        }
+      }
+      for (let k = 0; k < add.length; k++) bin[add[k]] = 1;
+    }
+  }
+
+  // Iterative BFS noise filter (zero recursion)
+  function filterSmallComponents(bin, W, H, minArea) {
+    if (minArea <= 0) return;
+    const seen = new Uint8Array(W * H), q = [];
+    for (let i = 0; i < W * H; i++) {
+      if (!bin[i] || seen[i]) continue;
+      const comp = [i]; seen[i] = 1; q.length = 0; q.push(i);
+      let head = 0;
+      while (head < q.length) {
+        const cur = q[head++], cx = cur % W, cy = (cur - cx) / W;
+        if (cx > 0 && bin[cur - 1] && !seen[cur - 1]) { seen[cur - 1] = 1; q.push(cur - 1); comp.push(cur - 1); }
+        if (cx < W - 1 && bin[cur + 1] && !seen[cur + 1]) { seen[cur + 1] = 1; q.push(cur + 1); comp.push(cur + 1); }
+        if (cy > 0 && bin[cur - W] && !seen[cur - W]) { seen[cur - W] = 1; q.push(cur - W); comp.push(cur - W); }
+        if (cy < H - 1 && bin[cur + W] && !seen[cur + W]) { seen[cur + W] = 1; q.push(cur + W); comp.push(cur + W); }
+      }
+      if (comp.length < minArea) for (let k = 0; k < comp.length; k++) bin[comp[k]] = 0;
+    }
+  }
+
+  // ENGINE 1: EXACT INTEGER EDGE-INDEXED SUB-PIXEL MARCHING SQUARES
+  function traceOutlineExact(gray, W, H, thr, scaleX, scaleY, minArea, smoothness, eps, gapJoin = 0, cornerDeg = 42) {
+    const pW = W + 4, pH = H + 4, pSz = pW * pH;
+    const val = new Uint8Array(pSz), pGray = new Float32Array(pSz); pGray.fill(255);
+    for (let y = 0; y < H; y++) {
+      const sr = y * W, dr = (y + 2) * pW + 2;
+      for (let x = 0; x < W; x++) { pGray[dr + x] = gray[sr + x]; val[dr + x] = gray[sr + x] < thr ? 1 : 0; }
+    }
+    if (gapJoin > 0) bridgeGaps(val, pW, pH, gapJoin);
+    if (minArea > 0) filterSmallComponents(val, pW, pH, minArea);
+
+    const H_CNT = pW * pH, TOTAL = H_CNT * 2;
+    const nextEdge = new Int32Array(TOTAL).fill(-1), visited = new Uint8Array(TOTAL);
+    const hId = (x, y) => y * pW + x, vId = (x, y) => H_CNT + y * pW + x;
+
+    for (let cy = 0; cy < pH - 1; cy++) {
+      const r0 = cy * pW, r1 = (cy + 1) * pW;
+      for (let cx = 0; cx < pW - 1; cx++) {
+        const code = (val[r0 + cx] << 3) | (val[r0 + cx + 1] << 2) | (val[r1 + cx + 1] << 1) | val[r1 + cx];
+        if (code === 0 || code === 15) continue;
+        const T = hId(cx, cy), R = vId(cx + 1, cy), B = hId(cx, cy + 1), L = vId(cx, cy);
+        switch (code) {
+          case 1: nextEdge[L] = B; break; case 2: nextEdge[B] = R; break; case 3: nextEdge[L] = R; break; case 4: nextEdge[R] = T; break;
+          case 5: { const avg = (pGray[r0+cx]+pGray[r0+cx+1]+pGray[r1+cx+1]+pGray[r1+cx])*0.25; if (avg<thr){nextEdge[L]=T;nextEdge[R]=B;} else{nextEdge[L]=B;nextEdge[R]=T;} break; }
+          case 6: nextEdge[B] = T; break; case 7: nextEdge[L] = T; break; case 8: nextEdge[T] = L; break; case 9: nextEdge[T] = B; break;
+          case 10: { const avg = (pGray[r0+cx]+pGray[r0+cx+1]+pGray[r1+cx+1]+pGray[r1+cx])*0.25; if (avg<thr){nextEdge[T]=R;nextEdge[B]=L;} else{nextEdge[T]=L;nextEdge[B]=R;} break; }
+          case 11: nextEdge[T] = R; break; case 12: nextEdge[R] = L; break; case 13: nextEdge[R] = B; break; case 14: nextEdge[B] = L; break;
+        }
+      }
+    }
+
+    const edgePt = (eid) => {
+      if (eid < H_CNT) {
+        const y = Math.floor(eid / pW), x = eid % pW, g0 = pGray[y * pW + x], g1 = pGray[y * pW + Math.min(pW - 1, x + 1)];
+        const t = Math.abs(g1 - g0) > 1e-4 ? clamp((thr - g0) / (g1 - g0), 0.15, 0.85) : 0.5;
+        return { x: x + t - 2, y: y - 2 };
+      }
+      const ve = eid - H_CNT, y = Math.floor(ve / pW), x = ve % pW, g0 = pGray[y * pW + x], g1 = pGray[Math.min(pH - 1, y + 1) * pW + x];
+      const t = Math.abs(g1 - g0) > 1e-4 ? clamp((thr - g0) / (g1 - g0), 0.15, 0.85) : 0.5;
+      return { x: x - 2, y: y + t - 2 };
+    };
+
+    const out = [];
+    for (let s = 0; s < TOTAL; s++) {
+      if (nextEdge[s] === -1 || visited[s]) continue;
+      const wp = []; let cur = s, guard = 0;
+      while (cur !== -1 && !visited[cur] && guard++ <= TOTAL) { visited[cur] = 1; wp.push(edgePt(cur)); cur = nextEdge[cur]; if (cur === s) break; }
+      if (wp.length < 3 || Math.abs(shoelace(wp)) < Math.max(1, minArea * 0.45)) continue;
+      let pr = smoothCornerLocked(wp, true, smoothness, cornerDeg);
+      pr = rdpClosed(pr, eps);
+      if (pr.length < 3) continue;
+      out.push({ id: `c_${out.length + 1}_${Math.floor(Math.random() * 9999)}`, layer: 'ENGRAVE', closed: true, pts: pr.map((p) => ({ x: p.x * scaleX, y: p.y * scaleY })) });
+    }
+    return out;
+  }
+
+  // ENGINE 2: ZHANG-SUEN SINGLE-LINE CENTERLINE
+  function traceCenterlineZhangSuen(gray, W, H, thr, scaleX, scaleY, minArea, smoothness, eps, cornerDeg = 42) {
+    const pW = W + 2, pH = H + 2, bin = new Uint8Array(pW * pH);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) bin[(y + 1) * pW + (x + 1)] = gray[y * W + x] < thr ? 1 : 0;
+    const del = [];
+    for (let it = 0; it < 40; it++) {
+      let chg = false;
+      for (let st = 0; st < 2; st++) {
+        del.length = 0;
+        for (let y = 1; y < pH - 1; y++) for (let x = 1; x < pW - 1; x++) {
+          const i = y * pW + x; if (!bin[i]) continue;
+          const p2 = bin[i-pW], p3 = bin[i-pW+1], p4 = bin[i+1], p5 = bin[i+pW+1], p6 = bin[i+pW], p7 = bin[i+pW-1], p8 = bin[i-1], p9 = bin[i-pW-1];
+          const B = p2+p3+p4+p5+p6+p7+p8+p9; if (B < 2 || B > 6) continue;
+          const A = (!p2&&p3)+(!p3&&p4)+(!p4&&p5)+(!p5&&p6)+(!p6&&p7)+(!p7&&p8)+(!p8&&p9)+(!p9&&p2); if (A !== 1) continue;
+          if (st === 0 ? (p2*p4*p6 || p4*p6*p8) : (p2*p4*p8 || p2*p6*p8)) continue;
+          del.push(i);
+        }
+        if (del.length) { chg = true; for (let k = 0; k < del.length; k++) bin[del[k]] = 0; }
+      }
+      if (!chg) break;
+    }
+    const N8 = [[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]], deg = new Uint8Array(pW * pH);
+    for (let y = 1; y < pH - 1; y++) for (let x = 1; x < pW - 1; x++) {
+      const i = y * pW + x; if (!bin[i]) continue; let d = 0; for (let k = 0; k < 8; k++) if (bin[(y+N8[k][1])*pW+(x+N8[k][0])]) d++; deg[i] = d;
+    }
+    const vis = new Set(), ek = (a, b) => a < b ? `${a}_${b}` : `${b}_${a}`, out = [];
+    const walk = (a, b, clHint) => {
+      const wp = [{ x: (a % pW) - 1, y: Math.floor(a / pW) - 1 }]; vis.add(ek(a, b)); let cur = b, g = 0;
+      while (g++ < 15000) {
+        const cx = cur % pW, cy = Math.floor(cur / pW); wp.push({ x: cx - 1, y: cy - 1 });
+        if (deg[cur] !== 2) break; let nxt = -1;
+        for (let k = 0; k < 8; k++) { const ni = (cy+N8[k][1])*pW+(cx+N8[k][0]); if (bin[ni] && !vis.has(ek(cur, ni))) { nxt = ni; break; } }
+        if (nxt === -1) break; vis.add(ek(cur, nxt)); cur = nxt; if (cur === a) return { wp, closed: !!clHint };
+      }
+      return { wp, closed: false };
+    };
+    const push = (res) => {
+      if (res.wp.length < 3 || res.wp.length < Math.sqrt(minArea)) return;
+      let pr = smoothCornerLocked(res.wp, res.closed, smoothness, cornerDeg);
+      pr = res.closed ? rdpClosed(pr, eps) : rdpOpen(pr, eps);
+      if (pr.length < 2) return;
+      out.push({ id: `s_${out.length + 1}_${Math.floor(Math.random() * 9999)}`, layer: 'ENGRAVE', closed: res.closed, pts: pr.map((p) => ({ x: p.x * scaleX, y: p.y * scaleY })) });
+    };
+    for (let y = 1; y < pH - 1; y++) for (let x = 1; x < pW - 1; x++) {
+      const i = y * pW + x; if (!bin[i] || deg[i] === 0 || deg[i] === 2) continue;
+      for (let k = 0; k < 8; k++) { const ni = (y+N8[k][1])*pW+(x+N8[k][0]); if (bin[ni] && !vis.has(ek(i, ni))) push(walk(i, ni, false)); }
+    }
+    for (let y = 1; y < pH - 1; y++) for (let x = 1; x < pW - 1; x++) {
+      const i = y * pW + x; if (!bin[i] || deg[i] !== 2) continue;
+      for (let k = 0; k < 8; k++) { const ni = (y+N8[k][1])*pW+(x+N8[k][0]); if (bin[ni] && !vis.has(ek(i, ni))) push(walk(i, ni, true)); }
+    }
+    return out;
+  }
+
+  async function runTracePipeline() {
+    if (!state.compositedWorkingCanvas) return;
+    const myJob = ++state.traceJobId;
+    setProg(true, 'सटीक Smart Auto ट्रेसिंग...', 15);
+    await raf(); if (myJob !== state.traceJobId) return;
+    try {
+      const maxD = Math.max(state.rawW, state.rawH);
+      const ws = maxD > 1400 ? 1400 / maxD : (maxD < 800 ? 1050 / maxD : 1);
+      const W = Math.max(32, Math.round(state.rawW * ws)), H = Math.max(32, Math.round(state.rawH * ws));
+      const sx = state.rawW / W, sy = state.rawH / H;
+      const wc = makeCanvas(W, H), wg = wc.getContext('2d');
+      wg.fillStyle = '#FFFFFF'; wg.fillRect(0, 0, W, H);
+      wg.imageSmoothingEnabled = true; wg.imageSmoothingQuality = 'high';
+      wg.drawImage(state.compositedWorkingCanvas, 0, 0, W, H);
+      const d = wg.getImageData(0, 0, W, H).data, gray = new Float32Array(W * H);
+      for (let i = 0; i < W * H; i++) gray[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+
+      const st = analyzeGray(gray, W, H), tp = state.traceParams;
+      const isClean = st.bgL >= 200 && st.bgStd < 25;
+      state.detectedClass = isClean ? 'yantra' : 'photo';
+
+      const proc = new Float32Array(gray);
+      const doInv = tp.invert || (tp.isAutoThresh && st.bgL < 85);
+      if (doInv) for (let i = 0; i < proc.length; i++) proc[i] = 255 - proc[i];
+      if (!isClean && !doInv) {
+        const bg = boxBlur(proc, W, H, Math.max(16, Math.round(Math.min(28, Math.max(W, H) * 0.025))));
+        for (let i = 0; i < proc.length; i++) proc[i] = clamp((255 * proc[i]) / Math.max(bg[i], 60), 0, 255);
+      }
+
+      if (tp.isAutoThresh) {
+        const sp = analyzeGray(proc, W, H);
+        tp.threshold = clamp(Math.round(sp.otsu + (isClean ? 8 : 0)), 75, 210);
+        syncTraceUI();
+      }
+      setProg(true, tp.engine === 'centerline' ? 'सिंगल लाइन सेंटरलाइन...' : 'Exact Marching Squares...', 55);
+      await raf(); if (myJob !== state.traceJobId) return;
+
+      const exec = (g, t) => tp.engine === 'centerline'
+        ? traceCenterlineZhangSuen(g, W, H, t, sx, sy, tp.minArea, tp.smoothness, tp.epsilon, tp.cornerAngleDeg)
+        : traceOutlineExact(g, W, H, t, sx, sy, tp.minArea, tp.smoothness, tp.epsilon, tp.gapJoin, tp.cornerAngleDeg);
+
+      let built = exec(proc, tp.threshold);
+      if (built.length < 2) built = exec(proc, clamp(tp.threshold + 25, 60, 220));
+      if (built.length < 2) { const invG = new Float32Array(gray); for (let i = 0; i < invG.length; i++) invG[i] = 255 - invG[i]; built = exec(invG, 155); }
+
+      if (tp.autoCutBorder && built.length) {
+        let mi = 0, ma = 0;
+        built.forEach((c, i) => { if (c.closed) { const a = Math.abs(shoelace(c.pts)); if (a > ma) { ma = a; mi = i; } } });
+        if (ma > state.rawW * state.rawH * 0.35) built[mi].layer = 'CUT';
+      }
+      if (myJob !== state.traceJobId) return;
+      state.curves = built; state.selectedCurveId = null; state.selectedNodeIdx = -1;
+      $('detectTitle').textContent = isClean ? '⚡ पहचाना गया: साफ़ लाइन आर्ट / यंत्र' : '⚡ पहचाना गया: फ़ोटो (रोशनी सुधार सहित)';
+      $('detectSub').textContent = `${W}×${H} • थ्रेशोल्ड: ${tp.threshold} • कर्व: ${built.length}`;
+      syncCurveBar(); pushHistory(); invalidate();
+      toast(`✅ ट्रेस पूरा: ${built.length} कर्व`, 1400);
+    } catch (e) { logDiag(`Trace: ${e.message}`); }
+    finally { if (myJob === state.traceJobId) setProg(false); }
+  }
+
+  // ==================== 9. TRACE SLIDERS, PRESETS & UNDO/REDO ====================
+  const SL_FMT = {
+    threshold: (v) => `${Math.round(v)}`,
+    gapJoin: (v) => `${Math.round(v)}`,
+    smoothness: (v) => `${Math.round(v)}`,
+    minArea: (v) => `${Math.round(v)}`,
+    cornerAngleDeg: (v) => `${Math.round(v)}°`,
+    epsilon: (v) => `${Number(v).toFixed(2)}`
+  };
+  function syncTraceUI() {
+    const tp = state.traceParams;
+    Object.keys(SL_FMT).forEach((k) => { const r = $(`rng-${k}`), v = $(`val-${k}`); if (r) r.value = tp[k]; if (v) v.textContent = SL_FMT[k](tp[k]); });
+    $('chkInvert').checked = !!tp.invert; $('chkAutoCutBorder').checked = !!tp.autoCutBorder;
+    $('engOutlineBtn').classList.toggle('active-tool', tp.engine === 'outline');
+    $('engCenterBtn').classList.toggle('active-tool', tp.engine === 'centerline');
+    updateTelemetry();
+  }
+  $('engOutlineBtn').addEventListener('click', () => { state.traceParams.engine = 'outline'; syncTraceUI(); runTracePipeline(); });
+  $('engCenterBtn').addEventListener('click', () => { state.traceParams.engine = 'centerline'; syncTraceUI(); runTracePipeline(); });
+
+  document.querySelectorAll('.preset-btn').forEach((b) => b.addEventListener('click', () => {
+    const p = b.dataset.preset;
+    if (p === 'lineart') Object.assign(state.traceParams, { gapJoin: 0, smoothness: 1, minArea: 4, cornerAngleDeg: 40, epsilon: 0.4, isAutoThresh: true });
+    if (p === 'yantra') Object.assign(state.traceParams, { gapJoin: 0, smoothness: 1, minArea: 6, cornerAngleDeg: 42, epsilon: 0.45, isAutoThresh: true });
+    if (p === 'photo') Object.assign(state.traceParams, { gapJoin: 1, smoothness: 2, minArea: 14, cornerAngleDeg: 50, epsilon: 0.85, isAutoThresh: true });
+    syncTraceUI(); runTracePipeline();
+  }));
+
+  Object.keys(SL_FMT).forEach((k) => {
+    const r = $(`rng-${k}`); if (!r) return;
+    r.addEventListener('input', () => {
+      state.traceParams[k] = k === 'epsilon' ? Number(r.value) : Math.round(Number(r.value));
+      if (k === 'threshold') state.traceParams.isAutoThresh = false;
+      $(`val-${k}`).textContent = SL_FMT[k](state.traceParams[k]);
+      scheduleRetrace(140);
+    });
+  });
+  document.querySelectorAll('.step-btn').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.sl, d = Number(b.dataset.d), r = $(`rng-${k}`);
+    const nv = clamp(Number(state.traceParams[k]) + d, Number(r.min), Number(r.max));
+    state.traceParams[k] = k === 'epsilon' ? Math.round(nv * 20) / 20 : Math.round(nv);
+    if (k === 'threshold') state.traceParams.isAutoThresh = false;
+    syncTraceUI(); scheduleRetrace(140);
+  }));
+  $('chkInvert').addEventListener('change', (e) => { state.traceParams.invert = e.target.checked; state.traceParams.isAutoThresh = false; scheduleRetrace(80); });
+  $('chkAutoCutBorder').addEventListener('change', (e) => { state.traceParams.autoCutBorder = e.target.checked; scheduleRetrace(80); });
+  $('resetAutoBtn').addEventListener('click', () => { const eng = state.traceParams.engine; state.traceParams = defaultTraceParams(); state.traceParams.engine = eng; syncTraceUI(); runTracePipeline(); });
+  $('fullRetraceBtn').addEventListener('click', () => { state.traceParams.isAutoThresh = true; runTracePipeline(); });
+
+  $('cabCutBtn').addEventListener('click', () => { const c = state.curves.find((x) => x.id === state.selectedCurveId); if (c) { c.layer = 'CUT'; syncCurveBar(); pushHistory(); invalidate(); } });
+  $('cabEngBtn').addEventListener('click', () => { const c = state.curves.find((x) => x.id === state.selectedCurveId); if (c) { c.layer = 'ENGRAVE'; syncCurveBar(); pushHistory(); invalidate(); } });
+  $('cabNodeBtn').addEventListener('click', () => setTool('node'));
+  $('cabDelBtn').addEventListener('click', () => { state.curves = state.curves.filter((x) => x.id !== state.selectedCurveId); state.selectedCurveId = null; syncCurveBar(); pushHistory(); invalidate(); });
+  $('cabCloseBtn').addEventListener('click', () => { state.selectedCurveId = null; syncCurveBar(); invalidate(); });
+  $('addNodeBtn').addEventListener('click', () => {
+    const c = state.curves.find((x) => x.id === state.selectedCurveId); if (!c || c.pts.length < 2) return toast('पहले कर्व चुनें');
+    const i = state.selectedNodeIdx >= 0 ? state.selectedNodeIdx : 0, j = (i + 1) % c.pts.length;
+    c.pts.splice(i + 1, 0, { x: (c.pts[i].x + c.pts[j].x) * 0.5, y: (c.pts[i].y + c.pts[j].y) * 0.5 });
+    state.selectedNodeIdx = i + 1; syncCurveBar(); pushHistory(); invalidate();
+  });
+  $('delNodeBtn').addEventListener('click', () => {
+    const c = state.curves.find((x) => x.id === state.selectedCurveId); if (!c || state.selectedNodeIdx < 0 || c.pts.length <= 3) return toast('पहले नोड चुनें');
+    c.pts.splice(state.selectedNodeIdx, 1); state.selectedNodeIdx = -1; syncCurveBar(); pushHistory(); invalidate();
+  });
+
+  function pushHistory() {
+    const s = JSON.stringify({ curves: state.curves, patches: state.patches, tp: state.traceParams });
+    if (state.histIdx < state.history.length - 1) state.history = state.history.slice(0, state.histIdx + 1);
+    state.history.push(s); if (state.history.length > 30) state.history.shift();
+    state.histIdx = state.history.length - 1;
+    $('undoCnt').textContent = Math.max(0, state.histIdx); $('redoCnt').textContent = Math.max(0, state.history.length - 1 - state.histIdx);
+  }
+  function applyHist(i) {
+    const s = JSON.parse(state.history[i]); state.curves = s.curves; state.patches = s.patches; state.traceParams = s.tp;
+    syncTraceUI(); rebuildCompositedCanvas(); renderJanchCards(); syncCurveBar(); invalidate();
+    $('undoCnt').textContent = Math.max(0, state.histIdx); $('redoCnt').textContent = Math.max(0, state.history.length - 1 - state.histIdx);
+  }
+  $('undoBtn').addEventListener('click', () => { if (state.histIdx > 0) { state.histIdx--; applyHist(state.histIdx); toast('↩️ Undo'); } });
+  $('redoBtn').addEventListener('click', () => { if (state.histIdx < state.history.length - 1) { state.histIdx++; applyHist(state.histIdx); toast('↪️ Redo'); } });
+
+  // ==================== 10. MULTI-API PROVIDER SETUP (GEMINI 3.5 FLASH-LITE DEFAULT) ====================
+  const persistApi = () => safeLS.set(LS_API, JSON.stringify(state.apiCfg));
+  function loadApi() {
+    const cfg = defaultApiCfg();
+    try {
+      const p = JSON.parse(safeLS.get(LS_API, '{}') || '{}');
+      if (PROVIDERS[p.slot1]) cfg.slot1 = p.slot1;
+      if (p.slot2 === 'none' || PROVIDERS[p.slot2]) cfg.slot2 = p.slot2;
+      if (PROVIDERS[p.editProv]) cfg.editProv = p.editProv;
+      Object.keys(PROVIDERS).forEach((k) => {
+        if (p.providers?.[k]) {
+          let m = cleanModel(p.providers[k].model, PROVIDERS[k].def);
+          if (k === 'gemini' && LEGACY_RE.test(m)) m = 'gemini-3.5-flash-lite';
+          cfg.providers[k] = { key: cleanKey(p.providers[k].key), model: m, baseUrl: String(p.providers[k].baseUrl || PROVIDERS[k].baseUrl).trim() };
+        }
+      });
+    } catch (e) {}
+    state.apiCfg = cfg; syncApiUI();
+  }
+  function fillSel(sel, pk, cur, extras) {
+    const uniq = [];
+    [...(extras || []), ...PROVIDERS[pk].presets, cur].forEach((m) => { const c = cleanModel(m, ''); if (c && !uniq.includes(c)) uniq.push(c); });
+    sel.innerHTML = uniq.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+    sel.value = uniq.includes(cur) ? cur : uniq[0];
+  }
+  function syncApiUI() {
+    const c = state.apiCfg, ep = c.editProv, pd = c.providers[ep], meta = PROVIDERS[ep];
+    document.querySelectorAll('[data-apiprov]').forEach((b) => b.classList.toggle('active-tool', b.dataset.apiprov === ep));
+    $('provTitle').textContent = meta.name; $('provBaseWrap').classList.toggle('hidden', ep !== 'groq');
+    $('provBaseUrl').value = pd.baseUrl || meta.baseUrl; $('provKey').value = pd.key;
+    fillSel($('provModelSel'), ep, pd.model); $('provModelCustom').value = pd.model;
+    $('provChip').textContent = pd.key.length > 6 ? 'सेव है ✓' : 'खाली'; $('provChip').className = pd.key.length > 6 ? 'chip ok' : 'chip err';
+    $('slot1Sel').value = c.slot1; $('slot2Sel').value = c.slot2;
+    const s1 = c.providers[c.slot1], ok = s1.key.length > 6;
+    $('tab1ApiChip').textContent = ok ? `${PROVIDERS[c.slot1].short} ✓` : 'API सेट नहीं'; $('tab1ApiChip').className = ok ? 'chip ok' : 'chip err';
+    $('tab1ApiHint').textContent = `सक्रिय मॉडल: ${s1.model} (${PROVIDERS[c.slot1].short})`;
+    $('tab4ApiChip').textContent = ok ? 'API तैयार ✓' : 'API सेट नहीं'; $('tab4ApiChip').className = ok ? 'chip ok' : 'chip err';
+  }
+  function flushProv() {
+    const ep = state.apiCfg.editProv, pd = state.apiCfg.providers[ep];
+    pd.key = cleanKey($('provKey').value);
+    pd.model = cleanModel($('provModelCustom').value || $('provModelSel').value, PROVIDERS[ep].def);
+    if (ep === 'groq') pd.baseUrl = $('provBaseUrl').value.trim() || PROVIDERS.groq.baseUrl;
+    state.apiCfg.slot1 = $('slot1Sel').value; state.apiCfg.slot2 = $('slot2Sel').value;
+  }
+  document.querySelectorAll('[data-apiprov]').forEach((b) => b.addEventListener('click', () => { flushProv(); state.apiCfg.editProv = b.dataset.apiprov; persistApi(); syncApiUI(); }));
+  $('provModelSel').addEventListener('change', () => { $('provModelCustom').value = $('provModelSel').value; flushProv(); persistApi(); });
+  $('provVisBtn').addEventListener('click', () => { $('provKey').type = $('provKey').type === 'password' ? 'text' : 'password'; });
+  $('saveApiBtn').addEventListener('click', () => { flushProv(); persistApi(); syncApiUI(); toast('💾 API सेटिंग्स सेव हो गईं'); });
+
+  async function discoverGemini(key) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cleanKey(key))}`);
+    const d = await r.json(); if (!r.ok) throw new Error(d.error?.message || `HTTP ${r.status}`);
+    const ban = ['image','imagen','embedding','tts','audio','robotics','aqa','gemini-1.0','gemini-1.5'];
+    const list = (d.models || []).filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map((m) => cleanModel(m.name, '')).filter((n) => n.toLowerCase().includes('gemini') && !ban.some((b) => n.toLowerCase().includes(b)));
+    list.sort((a, b) => (b === 'gemini-3.5-flash-lite' ? 10 : 0) - (a === 'gemini-3.5-flash-lite' ? 10 : 0));
+    return list;
+  }
+  $('detectModelsBtn').addEventListener('click', async () => {
+    flushProv(); const ep = state.apiCfg.editProv, pd = state.apiCfg.providers[ep];
+    if (ep !== 'gemini') return showFb($('apiFb'), $('apiFbTitle'), $('apiFbMsg'), true, 'प्रीसेट लोड', `${PROVIDERS[ep].name} मॉडल तैयार हैं।`);
+    if (!pd.key) return showFb($('apiFb'), $('apiFbTitle'), $('apiFbMsg'), false, 'Key खाली', 'पहले Google Gemini API Key पेस्ट करें।');
+    setProg(true, 'मॉडल खोजे जा रहे हैं...', 50);
+    try {
+      const list = await discoverGemini(pd.key); if (!list.length) throw new Error('कोई मॉडल नहीं मिला।');
+      pd.model = list[0]; fillSel($('provModelSel'), 'gemini', pd.model, list); $('provModelCustom').value = pd.model;
+      persistApi(); syncApiUI(); showFb($('apiFb'), $('apiFbTitle'), $('apiFbMsg'), true, '✅ मॉडल खोज सफल', `${list.length} मॉडल मिले। सक्रिय: ${pd.model}`);
+    } catch (e) { showFb($('apiFb'), $('apiFbTitle'), $('apiFbMsg'), false, '❌ Auto-Detect त्रुटि', e.message); }
+    finally { setProg(false); }
+  });
+
+  async function callVision(pk, pd, prompt, imgC, isTest = false) {
+    const key = cleanKey(pd.key), model = cleanModel(pd.model, PROVIDERS[pk].def);
+    if (!key) throw new Error(`${PROVIDERS[pk].name} API Key खाली है।`);
+    const t0 = performance.now(); let b64 = '', dataUrl = '';
+    if (imgC) {
+      const sc = Math.min(1, 1400 / Math.max(imgC.width, imgC.height));
+      const c = makeCanvas(Math.max(32, Math.round(imgC.width * sc)), Math.max(32, Math.round(imgC.height * sc)));
+      const g = c.getContext('2d'); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, c.width, c.height); g.drawImage(imgC, 0, 0, c.width, c.height);
+      dataUrl = c.toDataURL('image/jpeg', 0.88); b64 = dataUrl.split(',')[1];
+    }
+    if (pk === 'gemini') {
+      const tryM = async (mdl) => {
+        const parts = [{ text: prompt }]; if (b64) parts.push({ inline_data: { mime_type: 'image/jpeg', data: b64 } });
+        const body = { contents: [{ parts }] }; if (!isTest) body.generationConfig = { temperature: 0.12, responseMimeType: 'application/json' };
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+        });
+        const d = await r.json(); if (!r.ok) { const e = new Error(`[${mdl}] ${d.error?.message || r.status}`); e.status = r.status; throw e; }
+        return { text: (d.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('\n'), model: mdl, ms: Math.round(performance.now() - t0) };
+      };
+      try { return await tryM(model); }
+      catch (e1) {
+        if (e1.status === 404 || /no longer available|not found|deprecated/i.test(e1.message)) {
+          const live = await discoverGemini(key).catch(() => ['gemini-3.5-flash-lite', 'gemini-flash-latest']);
+          const alt = live.find((m) => m !== model && !LEGACY_RE.test(m));
+          if (alt) { const ok = await tryM(alt); pd.model = ok.model; persistApi(); syncApiUI(); return ok; }
+        }
+        throw e1;
+      }
+    }
+    const base = (pd.baseUrl || PROVIDERS[pk].baseUrl).replace(/\/+$/, '');
+    const content = [{ type: 'text', text: prompt }]; if (dataUrl) content.push({ type: 'image_url', image_url: { url: dataUrl } });
+    const r = await fetch(`${base}/chat/completions`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+      body: JSON.stringify({ model, messages: [{ role: 'user', content }], max_tokens: isTest ? 12 : 2048, temperature: 0.12 })
+    });
+    const d = await r.json(); if (!r.ok) throw new Error(`[${model}] ${d.error?.message || r.status}`);
+    return { text: d.choices?.[0]?.message?.content || '', model, ms: Math.round(performance.now() - t0) };
+  }
+
+  $('testSlot1Btn').addEventListener('click', async () => {
+    flushProv(); persistApi(); syncApiUI(); setProg(true, 'Slot 1 टेस्ट...', 50);
+    try { const r = await callVision(state.apiCfg.slot1, state.apiCfg.providers[state.apiCfg.slot1], 'Reply OK', null, true); showFb($('apiFb'), $('apiFbTitle'), $('apiFbMsg'), true, '✅ Slot 1 सफल', `मॉडल: ${r.model} • ${r.ms} ms`); }
+    catch (e) { showFb($('apiFb'), $('apiFbTitle'), $('apiFbMsg'), false, '❌ Slot 1 त्रुटि', e.message); }
+    finally { setProg(false); }
+  });
+  $('testSlot2Btn').addEventListener('click', async () => {
+    flushProv(); persistApi(); syncApiUI(); if (state.apiCfg.slot2 === 'none') return toast('Slot 2 बंद है');
+    setProg(true, 'Slot 2 टेस्ट...', 50);
+    try { const r = await callVision(state.apiCfg.slot2, state.apiCfg.providers[state.apiCfg.slot2], 'Reply OK', null, true); showFb($('apiFb'), $('apiFbTitle'), $('apiFbMsg'), true, '✅ Slot 2 सफल', `मॉडल: ${r.model} • ${r.ms} ms`); }
+    catch (e) { showFb($('apiFb'), $('apiFbTitle'), $('apiFbMsg'), false, '❌ Slot 2 त्रुटि', e.message); }
+    finally { setProg(false); }
+  });
+
+  // ==================== 11. AI YANTRA / MANTRA JANCH BOX ====================
+  $('tab1FbClose').addEventListener('click', () => $('tab1Feedback').classList.add('hidden'));
+  const ORI_ANGLE = { horizontal: 0, vertical_up: -90, vertical_down: 90, diagonal_up: -45, diagonal_down: 45 };
+  const ORI_LABEL = { 0: 'सीधा', '-90': 'खड़ा ↑', 90: 'खड़ा ↓', '-45': 'तिरछा ↗', 45: 'तिरछा ↘' };
+
+  const JANCH_PROMPT = `आप संस्कृत, देवनागरी लिपि और वैदिक यंत्र-मंत्र प्रूफरीडर हैं। इस इमेज के सभी शीर्षक, मंत्र और बीजाक्षर पढ़ें और हर वर्तनी व मात्रा की जांच करें। केवल शुद्ध JSON लौटाएं:
+{"title":"यंत्र का हिंदी नाम","summary":"संक्षिप्त हिंदी निष्कर्ष","items":[{"id":"1","location":"बाईं तरफ़","orientation":"vertical_up","bbox":[250,40,700,110],"currentText":"इमेज में लिखा पाठ","suggestedText":"सही शुद्ध पाठ","severity":"error","reason":"ग़लती का कारण"}]}
+bbox [ymin, xmin, ymax, xmax] 0-1000 तक रखें। orientation: horizontal | vertical_up | vertical_down | diagonal_up | diagonal_down.`;
+
+  $('aiJanchBtn').addEventListener('click', async () => {
+    if (!state.compositedWorkingCanvas) return showFb($('tab1Feedback'), $('tab1FbTitle'), $('tab1FbMsg'), false, 'इमेज नहीं है', 'पहले कोई यंत्र या मंत्र इमेज अपलोड करें।');
+    setProg(true, 'AI यंत्र और मंत्र जांच रहा है...', 45);
+    const s1 = state.apiCfg.slot1, s2 = state.apiCfg.slot2;
+    let res = null;
+    try {
+      try { res = await callVision(s1, state.apiCfg.providers[s1], JANCH_PROMPT, state.compositedWorkingCanvas, false); }
+      catch (e1) { if (s2 !== 'none' && state.apiCfg.providers[s2].key) res = await callVision(s2, state.apiCfg.providers[s2], JANCH_PROMPT, state.compositedWorkingCanvas, false); else throw e1; }
+      const clean = String(res.text || '').replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const s = clean.indexOf('{'), e = clean.lastIndexOf('}');
+      const json = JSON.parse(s !== -1 && e > s ? clean.slice(s, e + 1) : clean);
+      $('janchTitle').textContent = `🕉️ ${json.title || 'यंत्र जांच'}`;
+      $('janchSummary').textContent = json.summary || '';
+      state.patches = (json.items || []).map((it, i) => {
+        const b = Array.isArray(it.bbox) ? it.bbox : [120, 120, 220, 480];
+        const y0 = clamp((+b[0] || 100) / 1000, 0, 0.96), x0 = clamp((+b[1] || 100) / 1000, 0, 0.96);
+        const y1 = clamp((+b[2] || 220) / 1000, y0 + 0.03, 1), x1 = clamp((+b[3] || 480) / 1000, x0 + 0.03, 1);
+        const bw = x1 - x0, bh = y1 - y0;
+        const txt = sanitizeDevanagari(it.suggestedText || it.currentText || '');
+        let angleDeg = ORI_ANGLE[it.orientation] ?? 0;
+        if (!it.orientation && bh > bw * 1.45 && txt.length >= 2) angleDeg = -90;
+        return {
+          id: `pj_${Date.now()}_${i}`, cx: x0 + bw / 2, cy: y0 + bh / 2, boxW: bw, boxH: bh, angleDeg,
+          text: txt, oldText: sanitizeDevanagari(it.currentText || ''), note: it.reason || it.location || '',
+          fontStyle: 'gothic', fontSizeOverride: 0, strokeBold: 0.4, insetPx: 0, bgColor: 'auto', inkColor: '#0a0a0a',
+          committed: false, enabled: true, status: it.severity === 'ok' ? 'ok' : 'pending'
+        };
+      });
+      $('janchSection').classList.remove('hidden'); renderJanchCards();
+      showFb($('tab1Feedback'), $('tab1FbTitle'), $('tab1FbMsg'), true, '✅ जांच पूरी हुई', `मॉडल: ${res.model} • ${state.patches.length} भाग मिले। किसी भी कार्ड पर "✅ यहीं सुधारें" दबाकर लाइव प्रीव्यू देखें।`);
+    } catch (err) { showFb($('tab1Feedback'), $('tab1FbTitle'), $('tab1FbMsg'), false, '❌ AI जांच त्रुटि', err.message); }
+    finally { setProg(false); }
+  });
+
+  function renderJanchCards() {
+    const wrap = $('janchCardsList');
+    if (!state.patches.length) { wrap.innerHTML = `<div class="hint" style="text-align:center">कोई पैच या जांच आइटम नहीं।</div>`; return; }
+    wrap.innerHTML = state.patches.map((p) => `
+      <div class="janch-card ${p.committed ? 'is-fixed' : (p.status === 'pending' ? 'is-err' : '')}" data-pid="${p.id}">
+        <div class="between">
+          <span class="chip cyan">${ORI_LABEL[p.angleDeg] || `${p.angleDeg}°`}</span>
+          <span class="chip ${p.committed ? 'ok' : 'gold'}">${p.committed ? '✔️ लागू' : 'प्रीव्यू के लिए तैयार'}</span>
+        </div>
+        ${p.note ? `<div class="hint" style="color:var(--gold-hi)">${esc(p.note)}</div>` : ''}
+        ${p.oldText ? `<div class="found-badge">मिला: ${esc(p.oldText)}</div>` : ''}
+        <input type="text" class="inp" data-a="txt" value="${esc(p.text)}" style="font-family:var(--font-deva)" />
+        <div class="g3">
+          <button type="button" class="btn xs" data-a="loc">📍 जगह दिखाएं</button>
+          <button type="button" class="btn xs ok" data-a="fix">${p.committed ? '✏️ फिर एडिट' : '✅ यहीं सुधारें'}</button>
+          <button type="button" class="btn xs red" data-a="rev">↩️ वापस</button>
+        </div>
+      </div>
+    `).join('');
+    wrap.querySelectorAll('.janch-card').forEach((card) => {
+      const p = state.patches.find((x) => x.id === card.dataset.pid); if (!p) return;
+      card.querySelector('[data-a="txt"]').addEventListener('input', (e) => { p.text = sanitizeDevanagari(e.target.value); });
+      card.querySelector('[data-a="loc"]').addEventListener('click', () => {
+        state.highlightPatchId = p.id; state.highlightUntil = performance.now() + 3400;
+        const pane = state.viewMode === 'split' ? getPane('l') : getPane('out');
+        state.zoom = clamp((pane.w * 0.55) / Math.max(40, Math.max(p.boxW * state.rawW, p.boxH * state.rawH)), 1.5, 7);
+        state.panX = -((p.cx - 0.5) * state.rawW * state.zoom); state.panY = -((p.cy - 0.5) * state.rawH * state.zoom); invalidate();
+      });
+      card.querySelector('[data-a="fix"]').addEventListener('click', () => openPreviewPatch(p));
+      card.querySelector('[data-a="rev"]').addEventListener('click', () => {
+        p.committed = false; p.enabled = false; state.patches = state.patches.filter((x) => x.id !== p.id);
+        rebuildCompositedCanvas(); pushHistory(); renderJanchCards(); runTracePipeline();
+      });
+    });
+  }
+
+  $('batchPreviewBtn').addEventListener('click', () => {
+    const q = state.patches.filter((p) => !p.committed && p.status === 'pending' && p.text);
+    if (!q.length) return toast('सभी ग़लतियाँ पहले ही सुधारी जा चुकी हैं');
+    state.batchQueue = q.slice(1); openPreviewPatch(q[0]);
+  });
+  $('startManualPatchBtn').addEventListener('click', () => {
+    if (!state.rawImageCanvas) return toast('पहले इमेज अपलोड करें');
+    setTool('patchdraw'); toast('इमेज पर उंगली खींचकर पैच बॉक्स बनाएं');
+  });
+  $('applyQuickFixBtn').addEventListener('click', () => {
+    const t = ($('quickFixTxt').value || '').trim(); if (!t) return toast('पहले निर्देश लिखें');
+    const q = t.match(/['"‘’“”]([^'"‘’“”]+)['"‘’“”]/g);
+    if (q && q.length >= 2) {
+      const from = q[0].replace(/['"‘’“”]/g, ''), to = q[1].replace(/['"‘’“”]/g, '');
+      const hit = state.patches.find((p) => (p.oldText || '').includes(from) || (p.text || '').includes(from));
+      if (hit) { hit.text = (hit.text || hit.oldText).split(from).join(to); openPreviewPatch(hit); return; }
+    }
+    if (!state.rawImageCanvas) return toast('पहले इमेज अपलोड करें');
+    setTool('patchdraw'); toast('अब उस जगह पर बॉक्स खींचें जहाँ सुधार करना है');
+  });
+
+  // ==================== 12. AUTOCAD R12 (AC1009) DXF, VAULT & 512PX ICON ====================
+  function syncAspect(w, h) { if ($('chkAspect').checked && w && h) $('outHmm').value = Math.max(5, Math.round(((parseFloat($('outWmm').value) || 80) * h / w) * 100) / 100); }
+  $('outWmm').addEventListener('input', () => syncAspect(state.rawW, state.rawH));
+
+  function buildR12Dxf() {
+    const W = parseFloat($('outWmm').value) || 80, H = parseFloat($('outHmm').value) || 80;
+    const sx = W / Math.max(1, state.rawW), sy = H / Math.max(1, state.rawH);
+    const incCut = $('chkExpCut').checked, incEng = $('chkExpEng').checked;
+    const L = ['0','SECTION','2','HEADER','9','$ACADVER','1','AC1009','9','$INSUNITS','70','4','9','$EXTMIN','10','0.0','20','0.0','30','0.0','9','$EXTMAX','10',W.toFixed(4),'20',H.toFixed(4),'30','0.0','0','ENDSEC',
+      '0','SECTION','2','TABLES','0','TABLE','2','LTYPE','70','1','0','LTYPE','2','CONTINUOUS','70','0','3','Solid line','72','65','73','0','40','0.0','0','ENDTAB',
+      '0','TABLE','2','LAYER','70','2','0','LAYER','2','CUT','70','0','62','1','6','CONTINUOUS','0','LAYER','2','ENGRAVE','70','0','62','5','6','CONTINUOUS','0','ENDTAB','0','ENDSEC','0','SECTION','2','ENTITIES'];
+    state.curves.forEach((cv) => {
+      if (cv.pts.length < 2) return;
+      if (cv.layer === 'CUT' && !incCut) return; if (cv.layer === 'ENGRAVE' && !incEng) return;
+      L.push('0','POLYLINE','8',cv.layer,'66','1','70',cv.closed ? '1' : '0');
+      cv.pts.forEach((pt) => L.push('0','VERTEX','8',cv.layer,'10',(pt.x * sx).toFixed(4),'20',((state.rawH - pt.y) * sy).toFixed(4),'30','0.0'));
+      L.push('0','SEQEND','8',cv.layer);
+    });
+    L.push('0','ENDSEC','0','EOF'); return L.join('\r\n');
+  }
+
+  function makeThumb() {
+    if (!state.curves.length) return '';
+    const c = makeCanvas(128, 128), g = c.getContext('2d'); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, 128, 128);
+    const sc = Math.min(116 / state.rawW, 116 / state.rawH), ox = (128 - state.rawW * sc) / 2, oy = (128 - state.rawH * sc) / 2;
+    g.lineWidth = 1.1; state.curves.forEach((cv) => {
+      g.beginPath(); g.moveTo(ox + cv.pts[0].x * sc, oy + cv.pts[0].y * sc);
+      for (let i = 1; i < cv.pts.length; i++) g.lineTo(ox + cv.pts[i].x * sc, oy + cv.pts[i].y * sc);
+      if (cv.closed) g.closePath(); g.strokeStyle = cv.layer === 'CUT' ? '#EF4444' : '#0284c7'; g.stroke();
+    });
+    return c.toDataURL('image/png');
+  }
+
+  let dlLock = false;
+  function downloadBlob(name, content, mime) {
+    if (dlLock) return; dlLock = true; setTimeout(() => { dlLock = false; }, 650);
+    const url = URL.createObjectURL(new Blob([content], { type: mime }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1400); toast(`⬇️ डाउनलोड: ${name}`);
+  }
+  async function shareNative(rec) {
+    try {
+      const f = new File([rec.dxf], rec.name, { type: 'application/octet-stream' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ title: rec.name, text: 'MB Auto Cad DXF', files: [f] }); return; }
+    } catch (e) { if (e?.name === 'AbortError') return; }
+    downloadBlob(rec.name, rec.dxf, 'application/dxf'); toast('सीधा शेयर उपलब्ध नहीं — DXF डाउनलोड हो गई');
+  }
+  function makeRec() {
+    const pfx = ($('dxfPrefix').value || 'MB_AutoCad').trim().replace(/[^a-zA-Z0-9_-]/g, '_'), dxf = buildR12Dxf();
+    return { id: Date.now(), name: `${pfx}_${Date.now().toString().slice(-4)}.dxf`, dxf, thumb: makeThumb(), sizeKb: Math.max(1, Math.round(dxf.length / 1024)), dims: `${$('outWmm').value}×${$('outHmm').value} mm`, time: new Date().toLocaleString('hi-IN', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) };
+  }
+
+  $('genSaveDxfBtn').addEventListener('click', () => { if (!state.curves.length) return toast('पहले इमेज ट्रेस करें'); const rec = makeRec(); saveVault(rec); switchTab('tab3'); toast('📐 DXF वॉल्ट में सेव हो गई'); });
+  $('expWaDirectBtn').addEventListener('click', () => { if (!state.curves.length) return toast('पहले इमेज ट्रेस करें'); const rec = makeRec(); saveVault(rec); shareNative(rec); });
+  $('expSvgBtn').addEventListener('click', () => {
+    if (!state.curves.length) return toast('पहले इमेज ट्रेस करें');
+    const W = parseFloat($('outWmm').value) || 80, H = parseFloat($('outHmm').value) || 80, sx = W / state.rawW, sy = H / state.rawH;
+    const paths = state.curves.map((cv) => `<path d="${cv.pts.map((p,i)=>`${i?'L':'M'}${(p.x*sx).toFixed(2)},${(p.y*sy).toFixed(2)}`).join(' ')}${cv.closed?' Z':''}" fill="none" stroke="${cv.layer==='CUT'?'#EF4444':'#0284c7'}" stroke-width="0.2"/>`).join('');
+    downloadBlob('MB_AutoCad.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">${paths}</svg>`, 'image/svg+xml');
+  });
+  $('expPngBtn').addEventListener('click', () => {
+    if (!state.curves.length) return toast('पहले इमेज ट्रेस करें');
+    const c = makeCanvas(state.rawW, state.rawH), g = c.getContext('2d'); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, state.rawW, state.rawH);
+    g.lineWidth = 1.6; state.curves.forEach((cv) => { g.beginPath(); g.moveTo(cv.pts[0].x, cv.pts[0].y); for (let i = 1; i < cv.pts.length; i++) g.lineTo(cv.pts[i].x, cv.pts[i].y); if (cv.closed) g.closePath(); g.strokeStyle = cv.layer === 'CUT' ? '#EF4444' : '#0284c7'; g.stroke(); });
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'MB_AutoCad.png'; a.click(); toast('⬇️ डाउनलोड: MB_AutoCad.png');
+  });
+  $('dlIconBtn').addEventListener('click', () => {
+    const c = makeCanvas(512, 512), g = c.getContext('2d');
+    g.fillStyle = '#0b1120'; g.fillRect(0, 0, 512, 512);
+    g.beginPath(); [[256,64],[424,160],[424,352],[256,448],[88,352],[88,160]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+    g.closePath(); g.fillStyle = '#111827'; g.fill(); g.strokeStyle = '#F59E0B'; g.lineWidth = 14; g.stroke();
+    g.beginPath(); [[256,120],[380,256],[256,392],[132,256]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+    g.closePath(); g.fillStyle = 'rgba(14,165,233,0.16)'; g.fill(); g.strokeStyle = '#0EA5E9'; g.lineWidth = 8; g.stroke();
+    g.strokeStyle = '#0EA5E9'; g.lineWidth = 10; g.lineCap = 'round';
+    [[256,24,256,96],[256,416,256,488],[24,256,96,256],[416,256,488,256]].forEach(([a,b,d,e])=>{g.beginPath();g.moveTo(a,b);g.lineTo(d,e);g.stroke();});
+    g.fillStyle = '#fde68a'; g.font = '900 116px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MB', 256, 260);
+    const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'mb-auto-cad-icon-512.png'; a.click(); toast('📱 mb-auto-cad-icon-512.png डाउनलोड हुआ');
+  });
+
+  // IndexedDB Vault
+  function openDB() {
+    try {
+      if (!window.indexedDB) return renderVault();
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => { const db = e.target.result; if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: 'id' }); };
+      req.onsuccess = (e) => { state.idb = e.target.result; loadVault(); };
+      req.onerror = () => renderVault();
+    } catch (e) { renderVault(); }
+  }
+  function loadVault() {
+    if (!state.idb) { state.vaultFiles = [...state.memVault]; return renderVault(); }
+    try { const r = state.idb.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).getAll(); r.onsuccess = () => { state.vaultFiles = (r.result || []).sort((a, b) => b.id - a.id); renderVault(); }; }
+    catch (e) { renderVault(); }
+  }
+  function saveVault(rec) {
+    state.memVault.unshift(rec);
+    if (state.idb) { try { const tx = state.idb.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).put(rec); tx.oncomplete = loadVault; return; } catch (e) {} }
+    state.vaultFiles = [...state.memVault]; renderVault();
+  }
+  $('clearVaultBtn').addEventListener('click', () => {
+    askConfirm('सभी फ़ाइलें हटाएं?', 'वॉल्ट की सभी DXF फ़ाइलें डिलीट हो जाएंगी।', () => {
+      state.memVault = [];
+      if (state.idb) { try { const tx = state.idb.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).clear(); tx.oncomplete = loadVault; } catch (e) {} }
+      state.vaultFiles = []; renderVault(); toast('वॉल्ट साफ़ हो गया');
+    });
+  });
+  function renderVault() {
+    $('vaultCntHead').textContent = state.vaultFiles.length; $('vaultBadge').textContent = state.vaultFiles.length;
+    $('vaultBadge').classList.toggle('hidden', !state.vaultFiles.length);
+    const wrap = $('vaultList');
+    if (!state.vaultFiles.length) { wrap.innerHTML = `<div class="card sub" style="text-align:center;padding:18px"><div class="hint">वॉल्ट खाली है।</div></div>`; return; }
+    wrap.innerHTML = state.vaultFiles.map((r) => `
+      <div class="vault-card" data-vid="${r.id}">
+        <div class="vault-hd">
+          ${r.thumb ? `<img class="vault-thumb" src="${r.thumb}" alt="DXF" />` : `<div class="vault-thumb" style="display:flex;align-items:center;justify-content:center;color:#0b1120;font-weight:900">DXF</div>`}
+          <div style="min-width:0;flex:1"><div class="vault-name">${esc(r.name)}</div><div class="hint">${esc(r.dims)} • ${r.sizeKb} KB • ${esc(r.time)}</div></div>
+        </div>
+        <div class="g4">
+          <button type="button" class="btn xs" data-va="view">👁️ देखें / कोड</button>
+          <button type="button" class="btn xs ok" data-va="wa">💬 WhatsApp</button>
+          <button type="button" class="btn xs cyan" data-va="dl">⬇️ Download</button>
+          <button type="button" class="btn xs red" data-va="del">🗑️ हटाएं</button>
+        </div>
+      </div>`).join('');
+    wrap.querySelectorAll('.vault-card').forEach((card) => {
+      const id = Number(card.dataset.vid), rec = state.vaultFiles.find((x) => x.id === id); if (!rec) return;
+      card.querySelector('[data-va="view"]').addEventListener('click', () => { state.modalRec = rec; $('modalTitle').textContent = rec.name; $('modalPre').textContent = rec.dxf.slice(0, 60000); $('codeModal').classList.remove('hidden'); });
+      card.querySelector('[data-va="wa"]').addEventListener('click', () => shareNative(rec));
+      card.querySelector('[data-va="dl"]').addEventListener('click', () => downloadBlob(rec.name, rec.dxf, 'application/dxf'));
+      card.querySelector('[data-va="del"]').addEventListener('click', () => {
+        state.memVault = state.memVault.filter((x) => x.id !== id);
+        if (state.idb) { try { const tx = state.idb.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).delete(id); tx.oncomplete = loadVault; return; } catch (e) {} }
+        state.vaultFiles = state.vaultFiles.filter((x) => x.id !== id); renderVault();
+      });
+    });
+  }
+  $('modalCloseBtn').addEventListener('click', () => $('codeModal').classList.add('hidden'));
+  $('modalCopyBtn').addEventListener('click', () => {
+    if (!state.modalRec) return;
+    const ta = document.createElement('textarea'); ta.value = state.modalRec.dxf; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('📋 पूरा DXF कोड कॉपी हो गया'); } catch (e) {} ta.remove();
+  });
+  $('modalWaBtn').addEventListener('click', () => { if (state.modalRec) shareNative(state.modalRec); });
+
+  // BOOTSTRAP
+  window.addEventListener('resize', resizeStage);
+  resizeStage(); updateTags(); syncTraceUI(); loadApi(); openDB(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
